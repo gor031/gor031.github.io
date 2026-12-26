@@ -1753,11 +1753,11 @@ async function resolveBoard(ctx){
       const hasSpecial = Array.from(clear).some(k => { const t = grid[Math.floor(k/N)][k%N]; return t && t.special; });
       if(!hasSpecial){
         const word = COMBO_WORDS[Math.min(cascade-1, COMBO_WORDS.length-1)];
-        showBanner(word, clear.size >= 6 ? "한 번에 " + clear.size + "개!" : "");
+        showBanner(word, clear.size >= 6 ? "×" + clear.size + "!" : "");
       }
     } else {
       const word = COMBO_WORDS[Math.min(cascade-1, COMBO_WORDS.length-1)];
-      showBanner(word, "콤보 ×" + cascade);
+      showBanner(word, "COMBO ×" + cascade);
       sfx.combo(cascade);
     }
     if(spawnMap.size){
