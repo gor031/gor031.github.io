@@ -368,6 +368,85 @@
   #app.shake-hard{animation:appShakeHard .46s;}
   @keyframes appShakeHard{0%,100%{transform:translate(0,0)}10%{transform:translate(-9px,5px) rotate(-.4deg)}24%{transform:translate(8px,-6px) rotate(.4deg)}40%{transform:translate(-6px,-4px) rotate(-.25deg)}58%{transform:translate(5px,4px) rotate(.2deg)}76%{transform:translate(-3px,2px)}}
   #app.hitstop .tile .art{animation-play-state:paused !important;}
+
+  /* ---------- stage 4~100 + ENDLESS: difficulty badge, compact goal HUD, ice / crate ---------- */
+  .stage-badge.hard{background:linear-gradient(180deg,#FF9A3C 0%,#E2461B 100%);
+    box-shadow:0 3px 0 #A5280C, inset 0 1px 0 rgba(255,255,255,.55);}
+  .stage-badge.hard span{font-size:8.5px; letter-spacing:.03em;}
+  .stage-badge.super{background:linear-gradient(180deg,#9C6CF6 0%,#4A259E 100%);
+    box-shadow:0 3px 0 #2C1466, 0 0 0 2px #FFD34D, 0 0 12px rgba(255,205,70,.6), inset 0 1px 0 rgba(255,255,255,.5);}
+  .stage-badge.super span{font-size:8px; line-height:1.02; letter-spacing:.01em; color:#FFE27A; margin-bottom:1px;}
+  .stage-badge.endless{box-shadow:0 3px 0 #1E6DB3, 0 0 0 2px #7BE08A, inset 0 1px 0 rgba(255,255,255,.55);}
+  .stage-badge.endless span{font-size:8.5px; letter-spacing:.02em;}
+  .stage-badge.hard b, .stage-badge.super b, .stage-badge.endless b{font-size:19px;}
+  .hud-bar.compact .stage-badge{min-width:46px; padding:3px 5px 4px;}
+  .hud-bar.compact .moves{min-width:50px; padding:2px 6px 4px;}
+  .hud-bar.compact .moves b{font-size:23px;}
+  .goals.compact{flex-wrap:nowrap; gap:3px; justify-content:center;}
+  .goals.compact .goal{padding:1px 5px 1px 1px; font-size:10px; gap:2px; border-width:1.5px; border-radius:12px; min-width:0; letter-spacing:-.02em;}
+  .goals.compact .goal img, .goals.compact .goal .gi{width:17px; height:17px;}
+  .goals.compact .goal .gi{border-radius:5px;}
+  .goal .gi{width:25px; height:25px; display:inline-block; flex:0 0 auto; border-radius:6px; margin-left:1px; position:relative; overflow:hidden;}
+  .goal .gi.gi-ice{background:linear-gradient(150deg,#E4F6FF 0%,#8FD3F6 48%,#3E9FE0 100%); border:1.5px solid #fff;
+    box-shadow:0 1px 2px rgba(30,110,170,.4), inset 0 -2px 2px rgba(20,95,165,.4), inset 0 1px 0 rgba(255,255,255,.9);}
+  .goal .gi.gi-ice::after{content:""; position:absolute; left:14%; top:-22%; width:32%; height:120%; border-radius:40%; transform:rotate(28deg);
+    background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.12));}
+  .goal .gi.gi-crate{background:linear-gradient(150deg,#ECBD82 0%,#C4874A 55%,#95602E 100%); border:1.5px solid #7E4E22;
+    box-shadow:0 1px 2px rgba(90,50,15,.4), inset 0 0 0 1.5px rgba(255,225,180,.55);}
+  .goal .gi.gi-crate::after{content:""; position:absolute; inset:20%;
+    background:
+      linear-gradient(45deg, transparent calc(50% - 1px), rgba(86,46,12,.9) calc(50% - 1px), rgba(86,46,12,.9) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(-45deg, transparent calc(50% - 1px), rgba(86,46,12,.9) calc(50% - 1px), rgba(86,46,12,.9) calc(50% + 1px), transparent calc(50% + 1px));
+    box-shadow:inset 0 0 0 1px rgba(86,46,12,.75);}
+  .goal.t-ice{background:#EFF9FF; border-color:#BFE4F8;}
+  .goal.t-crate{background:#FFF6E8; border-color:#EBCB9E;}
+  .goal.t-special{background:#F5F0FF; border-color:#D6C6F5;}
+
+  /* --- ice layer under the snack (in #cells, beneath #board tiles) --- */
+  #cells .ice{position:absolute; left:0; top:0; border-radius:12px; pointer-events:none; overflow:hidden;
+    background:linear-gradient(155deg, rgba(224,246,255,.94) 0%, rgba(158,220,250,.9) 48%, rgba(96,186,238,.92) 100%);
+    border:2px solid rgba(255,255,255,.92);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(25,115,185,.38), 0 1px 2px rgba(25,110,170,.28);}
+  #cells .ice::before{content:""; position:absolute; left:-6%; top:-34%; width:62%; height:92%; transform:rotate(28deg); border-radius:50%;
+    background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.04)); pointer-events:none;}
+  #cells .ice.l2{border-color:#E4F7FF;
+    background:linear-gradient(150deg, rgba(205,240,255,.96) 0%, rgba(118,202,246,.95) 46%, rgba(47,138,210,.96) 100%);
+    box-shadow:inset 0 0 0 2.5px rgba(196,236,255,.9), inset 0 2px 0 rgba(255,255,255,.98), inset 0 -4px 8px rgba(10,80,150,.5),
+      0 0 0 1px rgba(18,96,168,.55), 0 2px 4px rgba(15,85,150,.34);}
+  #cells .ice.l2::after{content:""; position:absolute; inset:3px; border-radius:7px; pointer-events:none;
+    background:
+      linear-gradient(122deg, transparent calc(50% - 1px), rgba(255,255,255,.96) calc(50% - 1px), rgba(255,255,255,.96) calc(50% + 1.1px), transparent calc(50% + 1.1px)) 0 0 / 62% 58% no-repeat,
+      linear-gradient(58deg, transparent calc(50% - 1px), rgba(255,255,255,.92) calc(50% - 1px), rgba(255,255,255,.92) calc(50% + 1.1px), transparent calc(50% + 1.1px)) 100% 100% / 58% 62% no-repeat,
+      linear-gradient(146deg, transparent calc(50% - 0.9px), rgba(12,92,160,.85) calc(50% - 0.9px), rgba(12,92,160,.85) calc(50% + 0.9px), transparent calc(50% + 0.9px)) 18% 100% / 42% 44% no-repeat;}
+  #cells .ice.hit{animation:iceHit .36s ease-out;}
+  @keyframes iceHit{0%{filter:brightness(2.5) saturate(.55); box-shadow:0 0 0 4px rgba(255,255,255,.95), 0 0 20px 7px rgba(150,225,255,.95);}
+    100%{filter:brightness(1);}}
+
+  /* --- wooden crate obstacle (blocking cell) --- */
+  #cells .crate{position:absolute; left:0; top:0; border-radius:10px; pointer-events:none; overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 34%),
+      repeating-linear-gradient(0deg, rgba(96,54,16,0) 0, rgba(96,54,16,0) 26%, rgba(86,48,14,.5) 26%, rgba(86,48,14,.5) 29%, rgba(96,54,16,0) 29%, rgba(96,54,16,0) 50%),
+      linear-gradient(150deg, #E8B679 0%, #C88B4C 46%, #9A632E 100%);
+    border:2px solid #7C4A1E;
+    box-shadow:inset 0 0 0 2px rgba(255,226,182,.55), inset 0 2px 0 rgba(255,240,210,.55), inset 0 -3px 5px rgba(80,44,12,.5),
+      0 2px 4px rgba(90,52,18,.4);}
+  #cells .crate::before{content:""; position:absolute; inset:12%; border-radius:5px; pointer-events:none;
+    background:
+      linear-gradient(45deg, transparent calc(50% - 1.6px), rgba(112,64,22,.8) calc(50% - 1.6px), rgba(112,64,22,.8) calc(50% + 1.6px), transparent calc(50% + 1.6px)),
+      linear-gradient(-45deg, transparent calc(50% - 1.6px), rgba(112,64,22,.8) calc(50% - 1.6px), rgba(112,64,22,.8) calc(50% + 1.6px), transparent calc(50% + 1.6px));
+    box-shadow:inset 0 0 0 1.5px rgba(112,64,22,.55);}
+  #cells .crate.l2{filter:saturate(1.08) brightness(.93); border-color:#5F3612;
+    box-shadow:inset 0 0 0 2px rgba(255,214,158,.6), inset 0 0 0 5px rgba(70,38,10,.35), inset 0 -3px 6px rgba(55,28,6,.55),
+      0 0 0 1px rgba(52,28,8,.65), 0 2px 4px rgba(80,45,15,.45);}
+  #cells .crate.l2::after{content:""; position:absolute; left:0; right:0; top:44%; height:12%; pointer-events:none;
+    background:linear-gradient(180deg, #8A94A6 0%, #5C6678 55%, #3E4656 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.35), 0 -1px 2px rgba(40,20,5,.55);}
+  #cells .crate.hit{animation:crateHit .34s ease-out;}
+  @keyframes crateHit{0%{filter:brightness(2) saturate(.7); box-shadow:0 0 0 4px rgba(255,230,170,.95), 0 0 18px 6px rgba(255,190,90,.9);}
+    100%{filter:brightness(1);}}
+  #cells .crate.hammer-target{pointer-events:auto; cursor:pointer;
+    box-shadow:0 0 0 3px #FFD166, 0 0 16px rgba(255,190,80,.9), inset 0 0 0 2px rgba(255,226,182,.55);}
 </style>
 </head>
 <body>
@@ -380,8 +459,8 @@
         <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
       </button>
     </div>
-    <div class="hud-bar">
-      <div class="stage-badge" id="stagePill"><span>STAGE</span><b id="stageN">1</b></div>
+    <div class="hud-bar" id="hudBar">
+      <div class="stage-badge" id="stagePill"><span id="stageTag">STAGE</span><b id="stageN">1</b></div>
       <div class="goals" id="goals"></div>
       <div class="moves" id="moves"><b id="movesN">20</b><span>이동</span></div>
     </div>
@@ -438,11 +517,14 @@ const N = 7, GAP = 4;
 const COLORS = ["bungeoppang","tteokbokki","gimbap","sweetpotato","sikhye","dalgona"];
 const COLOR_KR = ["붕어빵","떡볶이","김밥","군고구마","식혜","달고나"];
 const COLOR_HEX = ["#F2A63B","#E5322D","#2FAE5B","#8A4F9E","#4FC3F0","#C9782E"];
-const STAGES = [
-  { moves: 20, goals: [{color:0, count:10}, {color:1, count:10}] },
-  { moves: 22, goals: [{color:2, count:12}, {color:3, count:12}, {color:4, count:8}] },
-  { moves: 24, goals: [{color:5, count:12}, {color:0, count:12}, {color:1, count:12}, {color:4, count:8}] }
+/* ---- 100 stages + endless (101~): every stage is derived deterministically from its index ---- */
+const LEGACY_STAGES = [
+  { moves: 20, goals: [{type:"color", color:0, count:10}, {type:"color", color:1, count:10}] },
+  { moves: 22, goals: [{type:"color", color:2, count:12}, {type:"color", color:3, count:12}, {type:"color", color:4, count:8}] },
+  { moves: 24, goals: [{type:"color", color:5, count:12}, {type:"color", color:0, count:12}, {type:"color", color:1, count:12}, {type:"color", color:4, count:8}] }
 ];
+const SPECIALS = ["laser", "bomb", "bokeum"];
+const SPECIAL_KR = { laser: "가래떡 레이저", bomb: "철판 폭탄", bokeum: "복주머니" };
 const COMBO_WORDS = ["GOOD!","NICE!","GREAT!","SUPER!","LEGEND!"];
 
 /* ==================== rng ==================== */
@@ -457,11 +539,147 @@ let RNG = Math.random;
 const rnd = () => RNG();
 const rint = n => Math.floor(rnd()*n);
 
+/* ==================== stage design: 1~100 + endless 101~ (seed-fixed per stage) ==================== */
+function seedFromStageIdx(idx){ return (Math.imul((idx | 0) + 1, 2654435761) ^ 0x5bd1e995) >>> 0; }
+function stageDiffOf(n){ return (n % 10 === 0) ? "super" : (n % 10 === 5) ? "hard" : "normal"; }
+function _sfShuffle(arr, rng){
+  for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+/* deterministic obstacle layout: crates (blocking cells) + ice (cell layers under snacks) */
+function _sfPlaceObstacles(rng, iceCells, iceTwo, crateCells, crateTwo){
+  const all = [];
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++) all.push([r, c]);
+  _sfShuffle(all, rng);
+  const crates = [], ices = [];
+  const rowC = new Array(N).fill(0), colC = new Array(N).fill(0);
+  const used = new Set();
+  const hasCrate = (r, c) => crates.some(o => o.r === r && o.c === c);
+  const adjCrate = (r, c) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dr, dc]) => {
+    const rr = r + dr, cc = c + dc; return inB(rr, cc) && hasCrate(rr, cc);
+  });
+  // pass 0: spread out (max 2 per row/col, no orthogonal neighbours); pass 1: relax adjacency if short
+  for(let pass=0; pass<2 && crates.length < crateCells; pass++){
+    for(const [r, c] of all){
+      if(crates.length >= crateCells) break;
+      const k = r * N + c; if(used.has(k)) continue;
+      if(rowC[r] >= 2 || colC[c] >= 2) continue;
+      if(pass === 0 && adjCrate(r, c)) continue;
+      crates.push({ r, c, layers: 1 }); used.add(k); rowC[r]++; colC[c]++;
+    }
+  }
+  _sfShuffle(crates, rng);
+  crates.forEach((o, i) => { o.layers = i < crateTwo ? 2 : 1; });
+  _sfShuffle(all, rng);
+  for(const [r, c] of all){
+    if(ices.length >= iceCells) break;
+    if(used.has(r * N + c)) continue;
+    ices.push({ r, c, layers: 1 }); used.add(r * N + c);
+  }
+  _sfShuffle(ices, rng);
+  ices.forEach((o, i) => { o.layers = i < iceTwo ? 2 : 1; });
+  return { ice: ices, crate: crates };
+}
+function getStageConfig(idx){
+  idx = Math.max(0, Math.floor(Number(idx)) || 0);
+  const n = idx + 1;
+  const seed = seedFromStageIdx(idx);
+  const rng = mulberry32(seed);
+  const diff = stageDiffOf(n);
+  const endless = n > 100;
+  if(n <= 3){
+    const L = LEGACY_STAGES[n - 1];
+    return { idx, n, diff, endless: false, seed, moves: L.moves,
+             goals: L.goals.map(g => Object.assign({}, g)), ice: [], crate: [] };
+  }
+  const colors = _sfShuffle([0,1,2,3,4,5], rng);
+  const pickSpecial = () => SPECIALS[Math.floor(rng() * SPECIALS.length)];
+  let colorK = 0, colorTotal = 0;
+  let iceCells = 0, iceTwo = 0, crateCells = 0, crateTwo = 0;
+  let iceGoal = false, crateGoal = false;
+  const specialGoals = [];
+  let extraMoves = 0;
+
+  if(n <= 10){
+    // tier A (1~10): snack collection only — keep the legacy opening (1~3), gentle climb after
+    colorK = n <= 6 ? 3 : 4;
+    colorTotal = 34 + (n - 4) * 3;
+    extraMoves = colorK >= 4 ? 2 : 0;
+  } else if(n <= 30){
+    // tier B (11~30): ice unlock (1-layer first, 2-layer frost later)
+    iceCells = Math.min(9, 3 + Math.floor((n - 11) / 2));
+    iceTwo = n <= 15 ? 0 : Math.floor(iceCells * (n <= 20 ? 0.4 : n <= 25 ? 0.6 : 0.8));
+    iceGoal = true; colorK = 2; colorTotal = 20 + (n - 11); extraMoves = 4;
+  } else if(n <= 60){
+    // tier C (31~60): wooden crates unlock (+ ice mix)
+    crateCells = Math.min(10, 2 + Math.floor((n - 31) / 3));
+    crateTwo = n <= 35 ? 0 : n <= 40 ? Math.floor(crateCells * 0.33) : Math.floor(crateCells * (n <= 50 ? 0.5 : 0.7));
+    iceCells = Math.min(8, 4 + Math.floor((n - 31) / 8));
+    iceTwo = Math.floor(iceCells * 0.5);
+    crateGoal = true; iceGoal = true;
+    colorK = n <= 44 ? 1 : 2; colorTotal = 16 + Math.floor((n - 31) * 0.6); extraMoves = 3;
+  } else if(n <= 100){
+    // tier D (61~100): special-activation goals + mixed obstacles
+    const spCount = 2 + Math.floor((n - 61) / 20);
+    iceCells = Math.min(8, 5 + Math.floor((n - 61) / 12));
+    iceTwo = Math.round(iceCells * 0.7);
+    crateCells = Math.min(7, 4 + Math.floor((n - 61) / 12));
+    crateTwo = Math.round(crateCells * 0.6);
+    colorTotal = 14 + Math.floor((n - 61) / 5);
+    specialGoals.push({ special: pickSpecial(), count: spCount });
+    if(n >= 91){
+      let sp2 = pickSpecial();
+      if(sp2 === specialGoals[0].special) sp2 = SPECIALS[(SPECIALS.indexOf(sp2) + 1) % SPECIALS.length];
+      specialGoals.push({ special: sp2, count: Math.max(2, spCount - 1) });
+    }
+    if(n <= 75) iceGoal = true; else if(n <= 90) crateGoal = true; else iceGoal = true;
+    colorK = Math.max(1, 4 - specialGoals.length - (iceGoal ? 1 : 0) - (crateGoal ? 1 : 0));
+    extraMoves = 2 + spCount * 2;
+  } else {
+    // endless (101~): 4-phase cycle (ice -> crate -> special -> mixed) with a gentle rising curve
+    const cyc = Math.floor((n - 101) / 10);
+    const phase = cyc % 4;
+    const wave = Math.floor((n - 101) / 40);
+    const grow = Math.min(0.6, wave * 0.08);
+    iceCells = Math.min(9, Math.round(5 + grow * 5));
+    iceTwo = Math.round(iceCells * Math.min(0.9, 0.5 + grow * 0.5));
+    crateCells = Math.min(9, Math.round(4 + grow * 5));
+    crateTwo = Math.round(crateCells * Math.min(0.9, 0.5 + grow * 0.4));
+    colorTotal = Math.round(14 + wave * 2);
+    const spCount = Math.min(5, 2 + Math.floor(wave / 2));
+    if(phase === 0){ iceGoal = true; colorK = 2; crateCells = Math.min(crateCells, 2); crateTwo = 0; }
+    else if(phase === 1){ crateGoal = true; iceGoal = true; colorK = 1; }
+    else if(phase === 2){ specialGoals.push({ special: pickSpecial(), count: spCount }); iceGoal = true; colorK = 2; }
+    else { specialGoals.push({ special: pickSpecial(), count: spCount }); iceGoal = true; crateGoal = true; colorK = 1; }
+    extraMoves = 4 + spCount * 2;
+  }
+
+  const placements = _sfPlaceObstacles(rng, iceCells, iceTwo, crateCells, crateTwo);
+  const iceTotal = placements.ice.reduce((s, o) => s + o.layers, 0);
+  const crateBoxes = placements.crate.length;
+
+  const goals = [];
+  if(crateGoal && crateBoxes > 0) goals.push({ type: "crate", count: crateBoxes });
+  if(iceGoal && iceTotal > 0) goals.push({ type: "ice", count: iceTotal });
+  for(const sg of specialGoals) goals.push({ type: "special", special: sg.special, count: sg.count });
+  {
+    const per = Math.floor(colorTotal / colorK), rem = colorTotal - per * colorK;
+    for(let i = 0; i < colorK; i++) goals.push({ type: "color", color: colors[i], count: per + (i < rem ? 1 : 0) });
+  }
+
+  let moves = Math.ceil(colorTotal / 1.6) + Math.ceil(iceTotal / 1.2) + Math.ceil(crateBoxes * 1.2) + extraMoves;
+  if(diff === "hard") moves -= 3;
+  else if(diff === "super") moves -= 6;
+  moves = Math.max(12, moves);
+  return { idx, n, diff, endless, seed, moves, goals, ice: placements.ice, crate: placements.crate };
+}
+
 /* ==================== dom ==================== */
 const $ = s => document.querySelector(s);
 const boardEl = $("#board"), cellsEl = $("#cells"), bannerEl = $("#banner"), boardFrame = $("#boardFrame");
 const appEl = $("#app");
 const goalsEl = $("#goals"), movesEl = $("#moves"), movesNEl = $("#movesN"), stagePillEl = $("#stagePill"), stageNEl = $("#stageN");
+const hudBarEl = $("#hudBar"), stageTagEl = $("#stageTag");
 const toastEl = $("#toast"), modalEl = $("#modal"), modalCard = $("#modalCard");
 const adLayer = $("#adlayer"), adBar = $("#adBar"), adTitle = $("#adTitle");
 const hammerBtn = $("#btnHammer"), shuffleBtn = $("#btnShuffle"), hammerN = $("#hammerN"), shuffleN = $("#shuffleN");
@@ -475,6 +693,10 @@ let grid = [];              // grid[r][c] = tile | null
 const tileById = new Map();
 let uid = 1;
 let stageIdx = 0, moves = 0, goals = [];
+let currentCfg = null;                 // getStageConfig(stageIdx) for the running stage
+let maxStage = 1, totalScore = 0, runScore = 0;   // progression saved to localStorage
+const PROG_KEY = "ksnack.match3.progress.v1";
+let ice = [], crate = [];              // per-cell obstacle layers: ice[r][c] 0..2, crate[r][c] 0..2 (crate = blocking cell, no tile)
 let busy = true, selected = null, hammerMode = false;
 let items = { hammer: 2, shuffle: 1 };
 let particles = [];
@@ -482,6 +704,9 @@ let flyers = [], beams = [], bolts = [], idleSparks = [];
 let rafId = 0, lastFxT = 0;
 let lastBonus = 0, goalBumps = 0;
 let evLog = [], _evId = 0;
+let _obInit = false;
+function initObstacles(){ if(_obInit) return; _obInit = true; for(let r=0;r<N;r++){ ice.push(new Array(N).fill(0)); crate.push(new Array(N).fill(0)); } }
+initObstacles();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ==================== audio (web audio blips) ==================== */
@@ -545,6 +770,9 @@ const sfx = (function(){
     win(){ [0,4,7,12,16].forEach((s,i)=> tone(523*Math.pow(2,s/12), 0.26, {type:"triangle", vol:.075, delay:i*0.09})); },
     lose(){ [0,-3,-7].forEach((s,i)=> tone(392*Math.pow(2,s/12), 0.3, {type:"sine", vol:.07, delay:i*0.12})); },
     click(){ tone(680, 0.05, {type:"sine", vol:.05}); },
+    crack(){ tone(1180, 0.09, {type:"triangle", vol:.045, slide:-620}); },
+    iceTap(){ tone(860, 0.06, {type:"sine", vol:.035, slide:-180}); },
+    thud(){ tone(170, 0.12, {type:"square", vol:.05, slide:-60}); tone(120, 0.1, {type:"sine", vol:.05, slide:-30, delay:.01}); },
     ad(){ [0,7,12].forEach((s,i)=> tone(392*Math.pow(2,s/12), 0.18, {type:"triangle", vol:.05, delay:i*0.08})); }
   };
 })();
@@ -592,6 +820,7 @@ function layout(){
   fxCtx.setTransform(dpr,0,0,dpr,0,0);
   buildChefSquad(); layoutChefSquad();
   syncBannerRect();
+  renderDeco();
 }
 
 /* the combo banner is a fixed layer at body level (above #fx); keep its box on the board frame */
@@ -737,15 +966,17 @@ function clearBoardDom(){
 }
 function fillFreshBoard(){
   clearBoardDom();
-  for(let r=0;r<N;r++) for(let c=0;c<N;c++) createTile(r,c,colorAvoiding(r,c));
+  // crate cells are blocking obstacles: no snack tile lives there
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(!(crate[r][c] > 0)) createTile(r,c,colorAvoiding(r,c));
+  renderDeco();
   let guard = 0;
-  while(!findHint() && guard++ < 20){
-    for(let r=0;r<N;r++) for(let c=0;c<N;c++){ const t = grid[r][c]; t.color = colorAvoiding(r,c); paintTile(t); }
+  while(!findHint() && guard++ < 80){
+    for(let r=0;r<N;r++) for(let c=0;c<N;c++){ const t = grid[r][c]; if(!t) continue; t.color = colorAvoiding(r,c); paintTile(t); }
   }
   // pop-in stagger
   let i = 0;
   for(let r=N-1;r>=0;r--) for(let c=0;c<N;c++){
-    const t = grid[r][c];
+    const t = grid[r][c]; if(!t) continue;
     t.el.classList.add("noanim");
     t.el.style.transform = tileTransform(r - N - 1, c);
     const tt = t, delay = (i++) * 9;
@@ -1066,7 +1297,7 @@ function launchFlyer(t, color, idx){
   fxEnsure();
 }
 function landGoal(color){
-  const g = goals.find(g => g.color === color);
+  const g = goals.find(g => (g.type || "color") === "color" && g.color === color);
   if(!g || g.have >= g.need){ logEvent("goal-overflow", { color }); return; }
   g.have++;
   goalBumps++;
@@ -1465,6 +1696,106 @@ function toast(msg, ms){
   toast._t = setTimeout(()=> toastEl.classList.remove("show"), ms || 1700);
 }
 
+/* ==================== stage obstacles: ice layers / wooden crates ==================== */
+function resetObstacles(cfg){
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++){ ice[r][c] = 0; crate[r][c] = 0; }
+  if(cfg){
+    for(const o of (cfg.ice || [])) if(inB(o.r, o.c)) ice[o.r][o.c] = o.layers;
+    for(const o of (cfg.crate || [])) if(inB(o.r, o.c)) crate[o.r][o.c] = o.layers;
+  }
+  renderDeco();
+}
+function zeroObstacles(){ resetObstacles(null); }
+/* ice / crate DOM lives in #cells (above the cell chips, beneath the #board snack tiles) */
+function renderDeco(){
+  if(!cellsEl) return;
+  cellsEl.querySelectorAll(".ice,.crate").forEach(n => n.remove());
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++){
+    if(ice[r] && ice[r][c] > 0){
+      const d = document.createElement("div");
+      d.className = "ice l" + ice[r][c];
+      d.dataset.r = r; d.dataset.c = c;
+      d.style.width = d.style.height = cell + "px";
+      d.style.transform = tileTransform(r, c);
+      cellsEl.appendChild(d);
+    }
+    if(crate[r] && crate[r][c] > 0){
+      const d = document.createElement("div");
+      d.className = "crate l" + crate[r][c] + (hammerMode ? " hammer-target" : "");
+      d.dataset.r = r; d.dataset.c = c;
+      d.style.width = d.style.height = cell + "px";
+      d.style.transform = tileTransform(r, c);
+      cellsEl.appendChild(d);
+    }
+  }
+}
+function decoEl(kind, r, c){
+  return cellsEl.querySelector("." + kind + '[data-r="' + r + '"][data-c="' + c + '"]');
+}
+function spawnIceShards(x, y, power){
+  const n = Math.round((power > 1 ? 12 : 8) + rint(4));
+  for(let i=0;i<n;i++){
+    const a = rnd() * Math.PI * 2, sp = rand(0.8, 3.0) * (power || 1);
+    pushP({ shape: rnd() < 0.35 ? "star4" : "rect", x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8, g: 0.12, fr: 0.9,
+      life: 1, decay: rand(0.035, 0.06), size: rand(3, 6),
+      color: rnd() < 0.5 ? "#DFF5FF" : (rnd() < 0.5 ? "#8FD3F6" : "#FFFFFF"),
+      rot: rnd() * 3, vr: (rnd() - 0.5) * 0.5 });
+  }
+  addRing(x, y, cell * 0.2, cell * (power > 1 ? 1.15 : 0.9), 230, "#BFEBFF", 3, true);
+}
+function spawnWoodDebris(x, y, big){
+  const n = big ? 14 : 7;
+  for(let i=0;i<n;i++){
+    const a = rnd() * Math.PI * 2, sp = rand(0.9, 2.8);
+    pushP({ shape: "rect", x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.0, g: 0.2, fr: 0.9,
+      life: 1, decay: rand(0.035, 0.055), size: rand(3.4, 6.5),
+      color: ["#D9A061", "#B67A3C", "#8E5A26", "#F0C68E"][rint(4)], rot: rnd() * 3, vr: (rnd() - 0.5) * 0.6 });
+  }
+  addRing(x, y, cell * 0.18, cell * (big ? 1.25 : 0.85), 220, big ? "#FFD28A" : "#E7BE8A", 3, true);
+}
+/* 1 layer of ice breaks whenever the snack above that cell is cleared (match / special / hammer) */
+function damageIce(r, c, why){
+  if(!inB(r, c) || ice[r][c] <= 0) return false;
+  ice[r][c]--;
+  const p = cellCenter(r, c);
+  logEvent("ice-hit", { r, c, left: ice[r][c], why: why || "match" });
+  hitIceGoal();
+  if(ice[r][c] <= 0){
+    ice[r][c] = 0;
+    logEvent("ice-break", { r, c, why: why || "match" });
+    spawnIceShards(p.x, p.y, 1.2); sfx.crack();
+    renderDeco();
+  } else {
+    spawnIceShards(p.x, p.y, 0.7); sfx.iceTap();
+    renderDeco();
+    const el = decoEl("ice", r, c);
+    if(el){ el.classList.add("hit"); setTimeout(()=>{ if(el.isConnected) el.classList.remove("hit"); }, 380); }
+  }
+  return true;
+}
+/* 1 layer of a crate breaks from an adjacent match, a special sweep, or the hammer */
+function damageCrate(r, c, why){
+  if(!inB(r, c) || crate[r][c] <= 0) return false;
+  crate[r][c]--;
+  const p = cellCenter(r, c);
+  logEvent("crate-hit", { r, c, left: crate[r][c], why: why || "match" });
+  sfx.thud();
+  if(crate[r][c] <= 0){
+    crate[r][c] = 0;
+    logEvent("crate-break", { r, c, why: why || "match" });
+    spawnWoodDebris(p.x, p.y, true);
+    hitCrateGoal();
+    renderDeco();
+  } else {
+    spawnWoodDebris(p.x, p.y, false);
+    renderDeco();
+    const el = decoEl("crate", r, c);
+    if(el){ el.classList.add("hit"); setTimeout(()=>{ if(el.isConnected) el.classList.remove("hit"); }, 360); }
+  }
+  return true;
+}
+
 /* ==================== clearing & cascades ==================== */
 function expandClear(initialKeys, spawnMap){
   const clear = new Set(initialKeys);
@@ -1491,13 +1822,13 @@ function expandClear(initialKeys, spawnMap){
     if(!t || done.has(t.id)) continue;
     done.add(t.id);
     const tk = t.r*N + t.c;
-    if(t.special === "laserH"){ cause.set(tk, "laser"); fxList.push({type:"beam", dir:"h", r:t.r, c:t.c}); for(let c=0;c<N;c++) addKey(t.r, c, "laser"); }
-    else if(t.special === "laserV"){ cause.set(tk, "laser"); fxList.push({type:"beam", dir:"v", r:t.r, c:t.c}); for(let r=0;r<N;r++) addKey(r, t.c, "laser"); }
-    else if(t.special === "bomb"){ cause.set(tk, "bomb"); fxList.push({type:"boom", r:t.r, c:t.c}); for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) addKey(t.r+dr, t.c+dc, "flame"); }
+    if(t.special === "laserH"){ cause.set(tk, "laser"); fxList.push({type:"beam", dir:"h", r:t.r, c:t.c, act:"laser"}); for(let c=0;c<N;c++) addKey(t.r, c, "laser"); }
+    else if(t.special === "laserV"){ cause.set(tk, "laser"); fxList.push({type:"beam", dir:"v", r:t.r, c:t.c, act:"laser"}); for(let r=0;r<N;r++) addKey(r, t.c, "laser"); }
+    else if(t.special === "bomb"){ cause.set(tk, "bomb"); fxList.push({type:"boom", r:t.r, c:t.c, act:"bomb"}); for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) addKey(t.r+dr, t.c+dc, "flame"); }
     else if(t.special === "bokeum"){
       cause.set(tk, "bokeum");
       const tc = (t.__targetColor === undefined) ? t.color : t.__targetColor;
-      fxList.push({type:"rainbow", r:t.r, c:t.c, color:tc});
+      fxList.push({type:"rainbow", r:t.r, c:t.c, color:tc, act:"bokeum"});
       for(let r=0;r<N;r++) for(let c=0;c<N;c++){ const u = grid[r][c]; if(u && (tc == null || u.color === tc)) addKey(r,c,"rainbow"); }
     }
   }
@@ -1545,12 +1876,12 @@ async function applyClear(clear, spawnMap, fxList, ctx){
           const prev = delayOf.get(t.id);
           if(prev == null || at < prev) delayOf.set(t.id, at);
         }
-        beamRuns.push({ f, at: curT, maxDist });
+        beamRuns.push({ f, at: curT, maxDist, travel, len, step, act: f.act });
         curT += travel + 150;
       } else if(f.type === "boom"){
         const HITSTOP_MS = 42;
         const blastAt = curT + HITSTOP_MS;
-        blasts.push({ f, hitAt: curT, at: blastAt });
+        blasts.push({ f, hitAt: curT, at: blastAt, act: f.act });
         for(const t of removed){
           if(Math.abs(t.r - f.r) <= 1 && Math.abs(t.c - f.c) <= 1){
             const prev = delayOf.get(t.id), at = blastAt + 12;
@@ -1562,7 +1893,7 @@ async function applyClear(clear, spawnMap, fxList, ctx){
         const CHARGE_MS = 310;
         const fireAt = curT + CHARGE_MS;
         const targets = removed.filter(t => !(t.r === f.r && t.c === f.c) && causeOf(t) === "rainbow");
-        charges.push({ f, at: curT, fireAt, targets });
+        charges.push({ f, at: curT, fireAt, targets, act: f.act });
         for(const t of removed){
           if(t.r === f.r && t.c === f.c){ delayOf.set(t.id, fireAt + 12); continue; }
           if(causeOf(t) !== "rainbow") continue;
@@ -1593,8 +1924,59 @@ async function applyClear(clear, spawnMap, fxList, ctx){
   const popAtOf = t => delayOf.get(t.id) + (causeOf(t) === "match" ? HIGHLIGHT_MS : 0);
   const sortedByDelay = removed.slice().sort((a,b) => (popAtOf(a) - popAtOf(b)) || (a.r - b.r) || (a.c - b.c));
 
+  /* ---- 1b) obstacle damage plan: ice under cleared snacks, crates hit by adjacent matches / special sweeps ---- */
+  const iceHits = [], crateHits = [];
+  const ORTHO = [[1,0],[-1,0],[0,1],[0,-1]];
+  for(const t of removed){
+    if(ice[t.r][t.c] > 0) iceHits.push({ r: t.r, c: t.c, at: popAtOf(t) + 18, why: causeOf(t) });
+  }
+  {
+    const matchCrateHit = new Set();
+    for(const t of removed){
+      if(causeOf(t) !== "match") continue;
+      for(const [dr, dc] of ORTHO){
+        const rr = t.r + dr, cc = t.c + dc;
+        if(!inB(rr, cc) || crate[rr][cc] <= 0) continue;
+        const k = rr*N + cc; if(matchCrateHit.has(k)) continue;
+        matchCrateHit.add(k);
+        crateHits.push({ r: rr, c: cc, at: popAtOf(t) + 22, why: "match" });
+      }
+    }
+  }
+  for(const b of beamRuns){
+    const f = b.f;
+    for(let k=0;k<N;k++){
+      const rr = f.dir === "h" ? f.r : k, cc = f.dir === "h" ? k : f.c;
+      if(crate[rr][cc] <= 0) continue;
+      const d = f.dir === "h" ? Math.abs(cc - f.c) : Math.abs(rr - f.r);
+      const ep = Math.min(1, (d * b.step) / (b.len || 1));
+      const at = b.at + Math.round(b.travel * (1 - Math.sqrt(1 - ep)));
+      crateHits.push({ r: rr, c: cc, at: at + 20, why: "laser" });
+    }
+  }
+  for(const b of blasts){
+    for(let dr=-1; dr<=1; dr++) for(let dc=-1; dc<=1; dc++){
+      const rr = b.f.r + dr, cc = b.f.c + dc;
+      if(inB(rr, cc) && crate[rr][cc] > 0) crateHits.push({ r: rr, c: cc, at: b.at + 12, why: "bomb" });
+    }
+  }
+  {
+    const rainbowCrateHit = new Set();
+    for(const t of removed){
+      const wy = causeOf(t);
+      if(wy !== "rainbow" && wy !== "bokeum") continue;
+      for(const [dr, dc] of ORTHO){
+        const rr = t.r + dr, cc = t.c + dc;
+        if(!inB(rr, cc) || crate[rr][cc] <= 0) continue;
+        const k = rr*N + cc; if(rainbowCrateHit.has(k)) continue;
+        rainbowCrateHit.add(k);
+        crateHits.push({ r: rr, c: cc, at: popAtOf(t) + 24, why: "rainbow" });
+      }
+    }
+  }
+
   /* ---- 2) goal flyers: only as many as each chip still needs ---- */
-  const goalMap = new Map(goals.map(g => [g.color, g]));
+  const goalMap = new Map(goals.filter(g => (g.type || "color") === "color").map(g => [g.color, g]));
   const pending = new Map();
   const flyPlan = new Map();
   let fcount = 0;
@@ -1652,11 +2034,19 @@ async function applyClear(clear, spawnMap, fxList, ctx){
       si++;
     }
   }
+  // obstacle hits + special-activation goals ride the same timeline
+  for(const ih of iceHits) events.push({ at: ih.at, fn: () => damageIce(ih.r, ih.c, ih.why) });
+  for(const ch of crateHits) events.push({ at: ch.at, fn: () => damageCrate(ch.r, ch.c, ch.why) });
+  for(const b of beamRuns) if(b.act) events.push({ at: b.at, fn: () => hitSpecialGoal(b.act) });
+  for(const b of blasts) if(b.act) events.push({ at: b.at, fn: () => hitSpecialGoal(b.act) });
+  for(const c of charges) if(c.act) events.push({ at: c.fireAt, fn: () => hitSpecialGoal(c.act) });
   events.sort((a,b) => a.at - b.at);
 
   let staggerMs = 0;
   if(rest.length > 1) staggerMs = Math.round(delayOf.get(rest[1].id) - delayOf.get(rest[0].id));
   logEvent("clear", { cascade, count: removed.length, stagger: staggerMs, flyers: flyPlan.size });
+  const gained = removed.length * 10;
+  runScore += gained; totalScore += gained;
   if(removed.length) sfx.pop(cascade);
 
   const t0 = performance.now();
@@ -1683,9 +2073,23 @@ async function applyGravity(){
   logEvent("gravity-start", {});
   const newTiles = [];
   let any = false;
+  // gravity works per column segment: a crate cell (crate[r][c] > 0) blocks falling, so the column is
+  // split at crates and each segment refills from just above its own top row.
   for(let c=0;c<N;c++){
     let write = N-1;
     for(let r=N-1;r>=0;r--){
+      if(crate[r][c] > 0){
+        let above = r;
+        for(let k=write;k>=r+1;k--){
+          const t = createTile(k, c, rint(COLORS.length));
+          t.el.classList.add("noanim");
+          t.el.style.transform = tileTransform(above, c);
+          above--;
+          newTiles.push(t); any = true;
+        }
+        write = r - 1;
+        continue;
+      }
       const t = grid[r][c]; if(!t) continue;
       if(write !== r){ grid[write][c] = t; grid[r][c] = null; t.r = write; t.el.style.transform = tileTransform(t.r, t.c); any = true; }
       write--;
@@ -1888,16 +2292,76 @@ function doShuffle(silent){
   setTimeout(()=>{ for(const t of tileById.values()) if(t.el) t.el.classList.remove("born"); }, 480);
 }
 
+function goalChipKey(g){
+  if(g.type === "special") return "sp_" + g.special;
+  if(g.type === "ice") return "ice";
+  if(g.type === "crate") return "crate";
+  return "c" + g.color;
+}
+function goalShortText(g){ return Math.min(g.have, g.need) + "/" + g.need; }
+function goalRemainText(g){
+  const left = Math.max(0, g.need - g.have);
+  if(g.type === "ice") return "얼음 " + left + "겹";
+  if(g.type === "crate") return "나무 상자 " + left + "개";
+  if(g.type === "special") return SPECIAL_KR[g.special] + " " + left + "회";
+  return COLOR_KR[g.color] + " " + left + "개";
+}
+function buildGoalIcon(g){
+  if(g.type === "special"){
+    const img = document.createElement("img");
+    img.src = SPRITE[g.special === "bomb" ? "sp_griddle" : g.special === "bokeum" ? "sp_pouch" : "sp_garaetteok"];
+    img.alt = SPECIAL_KR[g.special]; img.draggable = false;
+    return img;
+  }
+  if(g.type === "ice" || g.type === "crate"){
+    const ic = document.createElement("i"); ic.className = "gi gi-" + g.type; ic.setAttribute("aria-hidden", "true");
+    return ic;
+  }
+  const img = document.createElement("img"); img.src = SPRITE[COLORS[g.color]]; img.alt = COLOR_KR[g.color];
+  return img;
+}
+function refreshGoalChip(g){
+  const chip = goalsEl.querySelector('.goal[data-gkey="' + goalChipKey(g) + '"]');
+  if(!chip) return null;
+  const sp = chip.querySelector("span");
+  if(sp) sp.textContent = goalShortText(g);
+  chip.classList.toggle("done", g.have >= g.need);
+  return chip;
+}
+function bumpChipEl(chip){
+  if(!chip) return;
+  chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump");
+  setTimeout(()=>{ if(chip.isConnected) chip.classList.remove("bump"); }, 500);
+}
 function updateHUD(){
   stageNEl.textContent = stageIdx + 1;
+  const cfg = currentCfg || getStageConfig(stageIdx);
+  if(cfg.endless){
+    stageTagEl.textContent = "ENDLESS";
+    stagePillEl.classList.remove("hard", "super"); stagePillEl.classList.add("endless");
+  } else if(cfg.diff === "super"){
+    stageTagEl.innerHTML = "SUPER<br>HARD";
+    stagePillEl.classList.remove("endless", "hard"); stagePillEl.classList.add("super");
+  } else if(cfg.diff === "hard"){
+    stageTagEl.textContent = "HARD";
+    stagePillEl.classList.remove("endless", "super"); stagePillEl.classList.add("hard");
+  } else {
+    stageTagEl.textContent = "STAGE";
+    stagePillEl.classList.remove("hard", "super", "endless");
+  }
   goalsEl.innerHTML = "";
+  const compact = goals.length >= 3;          // 3~4 chips: single row, no wrap at 360/390px
+  goalsEl.classList.toggle("compact", compact);
+  hudBarEl.classList.toggle("compact", compact);
   for(const g of goals){
     const d = document.createElement("div");
-    d.className = "goal" + (g.have >= g.need ? " done" : "");
-    d.dataset.color = g.color;
-    const img = document.createElement("img"); img.src = SPRITE[COLORS[g.color]]; img.alt = COLOR_KR[g.color];
-    const sp = document.createElement("span"); sp.textContent = Math.min(g.have, g.need) + "/" + g.need;
-    d.appendChild(img); d.appendChild(sp); goalsEl.appendChild(d);
+    d.className = "goal t-" + (g.type || "color") + (g.have >= g.need ? " done" : "");
+    d.dataset.gkey = goalChipKey(g);
+    d.dataset.type = g.type || "color";
+    if((g.type || "color") === "color") d.dataset.color = g.color;
+    d.appendChild(buildGoalIcon(g));
+    const sp = document.createElement("span"); sp.textContent = goalShortText(g);
+    d.appendChild(sp); goalsEl.appendChild(d);
   }
   movesNEl.textContent = moves;
   movesEl.classList.toggle("low", moves <= 3);
@@ -1905,6 +2369,41 @@ function updateHUD(){
 function bumpGoal(color){
   const el = goalsEl.querySelector('.goal[data-color="' + color + '"]');
   if(el){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+}
+/* pulse a non-snack goal chip (ice / crate / special) when it advances */
+function goalPulse(g, kind){
+  const chip = refreshGoalChip(g);
+  if(!chip) return;
+  bumpChipEl(chip);
+  const rc = chip.getBoundingClientRect();
+  const x = rc.left + rc.width / 2, y = rc.top + rc.height / 2;
+  spawnStarBurst(x, y, kind === "ice" ? ["#DFF5FF","#9BDCFF","#FFFFFF"] : kind === "crate" ? ["#FFE0A8","#FFC06A","#FFF3D8"] : ["#FFE27A","#FF9AD5","#B7F08A"], 7, 0.8);
+  addRing(x, y, 4, cell * 0.58, 240, "#FFE27A", 3, true);
+  sfx.ding();
+}
+function hitIceGoal(){
+  const g = goals.find(g => g.type === "ice");
+  if(!g || g.have >= g.need) return false;
+  g.have++;
+  goalPulse(g, "ice");
+  logEvent("obj-goal", { goal: "ice", have: g.have, need: g.need });
+  return true;
+}
+function hitCrateGoal(){
+  const g = goals.find(g => g.type === "crate");
+  if(!g || g.have >= g.need) return false;
+  g.have++;
+  goalPulse(g, "crate");
+  logEvent("obj-goal", { goal: "crate", have: g.have, need: g.need });
+  return true;
+}
+function hitSpecialGoal(sp){
+  const g = goals.find(g => g.type === "special" && g.special === sp);
+  if(!g || g.have >= g.need) return false;
+  g.have++;
+  goalPulse(g, "special");
+  logEvent("obj-goal", { goal: "special", special: sp, have: g.have, need: g.need });
+  return true;
 }
 function updateDock(){
   hammerN.textContent = items.hammer;
@@ -1916,8 +2415,9 @@ function updateDock(){
 function setHammerMode(v){
   hammerMode = v;
   for(const t of tileById.values()) t.el.classList.toggle("hammer-target", v);
+  renderDeco();
   updateDock();
-  if(v) toast("깰 간식을 탭하세요 🔨", 1400);
+  if(v) toast("깰 간식·상자를 탭하세요 🔨", 1400);
 }
 
 /* ==================== modals / mock ads ==================== */
@@ -1949,16 +2449,18 @@ function watchMockAd(title){
 
 function showStageClear(){
   busy = true;
-  const last = stageIdx >= STAGES.length - 1;
-  let text = last ? "K-간식 6종 마스터! 처음부터 다시 즐겨 보세요." : "목표 간식을 모두 모았어요. 다음 스테이지에 도전!";
-  if(lastBonus > 0) text += "\n남은 이동 보너스 +" + lastBonus.toLocaleString() + "점!";
+  const cfg = currentCfg || getStageConfig(stageIdx);
+  const superHard = cfg.diff === "super";
+  let text = superHard ? "SUPER HARD 돌파! 목표를 모두 달성했어요. 다음 스테이지에 도전!"
+           : cfg.endless ? "무한 모드 · 목표를 모두 달성했어요. 다음 스테이지에 도전!"
+           : "목표 간식을 모두 모았어요. 다음 스테이지에 도전!";
+  if(lastBonus > 0) text += "\n남은 이동 보너스 +" + lastBonus.toLocaleString() + "점" + (superHard ? " (SUPER HARD ×2)!": "!");
+  text += "\n누적 점수 " + totalScore.toLocaleString() + "점";
   showModal({
-    icon: last ? "🏆" : "🎉",
-    title: last ? "모든 스테이지 클리어!" : "STAGE " + (stageIdx + 1) + " 클리어!",
+    icon: superHard ? "👑" : "🎉",
+    title: "STAGE " + (stageIdx + 1) + " 클리어!",
     text: text,
-    buttons: last
-      ? [{ label: "처음부터 다시", kind: "primary", onClick: ()=>{ hideModal(); startStage(0); } }]
-      : [{ label: "다음 스테이지", kind: "primary", onClick: ()=>{ hideModal(); startStage(stageIdx + 1); } }]
+    buttons: [{ label: "다음 스테이지", kind: "primary", onClick: ()=>{ hideModal(); startStage(stageIdx + 1); } }]
   });
 }
 
@@ -1966,25 +2468,47 @@ function showStageClear(){
 async function stageClearFinale(){
   busy = true;
   chefCheer(true);                                      // 스테이지 클리어 축하
-  const bonus = Math.max(0, moves) * 100;
+  const cfg = currentCfg || getStageConfig(stageIdx);
+  const superHard = cfg.diff === "super";
+  const mult = superHard ? 2 : 1;
+  const bonus = Math.max(0, moves) * 100 * mult;
   if(moves > 0){
     lastBonus = bonus;
+    totalScore += bonus;
     busy = true;
     const W = FW(), H = FH();
     sfx.bonus();
     spawnConfetti(W * 0.08, H * 0.94, 26, -Math.PI * 0.36, 0.5, 1.05);
     spawnConfetti(W * 0.92, H * 0.94, 26, -Math.PI * 0.64, 0.5, 1.05);
-    addFloater("+" + bonus.toLocaleString() + "점", "남은 이동 " + moves + " 보너스!", W / 2, H * 0.31, { dur: 1250, size: 42, rise: 40 });
-    logEvent("finale", { bonus, moves });
+    addFloater("+" + bonus.toLocaleString() + "점", (superHard ? "SUPER HARD ×2 · " : "") + "남은 이동 " + moves + " 보너스!", W / 2, H * 0.31, { dur: 1250, size: superHard ? 46 : 42, rise: 40 });
+    logEvent("finale", { bonus, moves, super: superHard, mult });
     await sleep(140);
-    spawnConfetti(W * 0.5, H * 0.20, 34, Math.PI * 0.5, 1.5, 0.95);
+    spawnConfetti(W * 0.5, H * 0.20, superHard ? 56 : 34, Math.PI * 0.5, 1.5, 0.95);
     logEvent("confetti", { bonus });
-    sfx.win();
-    await sleep(560);
+    if(superHard){
+      // super hard: rainbow shock rings + extra confetti volleys + ×2 callout
+      addRing(W / 2, H * 0.45, 40, Math.max(W, H) * 0.78, 720, "#FFD34D", 10, true);
+      addRing(W / 2, H * 0.45, 20, Math.max(W, H) * 0.62, 580, "#C084FC", 7, true, { delay: 90 });
+      spawnStarBurst(W / 2, H * 0.30, ["#FFE27A","#C084FC","#8FD8FF","#FF9AD5"], 30, 1.9);
+      shakeApp("light"); sfx.win();
+      await sleep(180);
+      spawnConfetti(W * 0.25, H * 0.16, 30, Math.PI * 0.5, 1.4, 1.0);
+      spawnConfetti(W * 0.75, H * 0.16, 30, Math.PI * 0.5, 1.4, 1.0);
+      addFloater("SUPER HARD!", "보너스 ×2!", W / 2, H * 0.24, { dur: 1150, size: 46, rise: 34 });
+      logEvent("super-finale", { bonus, mult });
+      await sleep(440);
+    } else {
+      sfx.win();
+      await sleep(560);
+    }
   } else {
     lastBonus = 0;
     sfx.win();
   }
+  // progression: clearing stage N leaves the save on stage N+1 (maxStage = highest stage number reached)
+  const nextIdx = stageIdx + 1;
+  maxStage = Math.max(maxStage, nextIdx + 1);
+  try{ localStorage.setItem(PROG_KEY, JSON.stringify({ maxStage, stageIdx: nextIdx, totalScore })); }catch(e){}
   showStageClear();
 }
 function showFail(){
@@ -1992,7 +2516,7 @@ function showFail(){
   showModal({
     icon: "⏳",
     title: "이동 횟수를 다 썼어요!",
-    text: "이어서 할까요? 남은 목표: " + goals.filter(g=>g.have<g.need).map(g=>COLOR_KR[g.color]+" "+(g.need-g.have)+"개").join(", "),
+    text: "이어서 할까요? 남은 목표: " + goals.filter(g=>g.have<g.need).map(goalRemainText).join(", "),
     buttons: [
       { label: "+5회 이어하기", sub: "광고 시청", kind: "ad", onClick: async ()=>{
           hideModal();
@@ -2005,16 +2529,23 @@ function showFail(){
 }
 
 /* ==================== stage start ==================== */
-function startStage(idx){
+function startStage(idx, opts){
+  idx = Math.max(0, Math.floor(Number(idx)) || 0);
   stageIdx = idx;
-  const st = STAGES[idx];
-  moves = st.moves;
-  goals = st.goals.map(g => ({ color: g.color, need: g.count, have: 0 }));
+  const cfg = getStageConfig(idx);
+  currentCfg = cfg;
+  moves = cfg.moves;
+  goals = cfg.goals.map(g => ({ type: g.type || "color", color: g.color, special: g.special, need: g.count, have: 0 }));
+  resetObstacles(cfg);
   items = { hammer: 2, shuffle: 1 };
   selected = null; hammerMode = false; busy = true;
   fxClearAll();
-  lastBonus = 0; goalBumps = 0; evLog = []; _evId = 0;
+  lastBonus = 0; goalBumps = 0; evLog = []; _evId = 0; runScore = 0;
   hideModal();
+  if(idx + 1 > maxStage) maxStage = idx + 1;
+  if(!opts || opts.save !== false){
+    try{ localStorage.setItem(PROG_KEY, JSON.stringify({ maxStage, stageIdx, totalScore })); }catch(e){}
+  }
   updateHUD(); updateDock();
   fillFreshBoard();
   setTimeout(()=>{
@@ -2098,12 +2629,38 @@ async function useHammerOn(t){
   await resolveBoard({ cascade: 0 });
   await endTurn();
 }
+/* hammer on a wooden crate: 1 layer off, then the column above drops into the opened cell */
+async function useHammerOnCrate(r, c){
+  if(busy || items.hammer <= 0 || !inB(r, c) || crate[r][c] <= 0) return;
+  setHammerMode(false);
+  items.hammer--; updateDock();
+  busy = true; clearSelection();
+  sfx.unlock(); sfx.boom();
+  logEvent("hammer-crate", { r, c });
+  damageCrate(r, c, "hammer");
+  if(crate[r][c] <= 0){
+    await sleep(200);
+    await applyGravity();
+    await resolveBoard({ cascade: 0 });
+  }
+  await endTurn();
+}
+/* crates sit in #cells (not #board): hammer taps land here */
+cellsEl.addEventListener("pointerdown", e => {
+  if(!hammerMode || busy) return;
+  const el = e.target && e.target.closest ? e.target.closest(".crate") : null;
+  if(!el) return;
+  sfx.unlock();
+  useHammerOnCrate(Number(el.dataset.r), Number(el.dataset.c));
+  e.preventDefault();
+});
 
 window.addEventListener("resize", ()=>{ layout(); });
 
 /* ---- deterministic latent-run board builder for VFX demos / tests ---- */
 function buildLatent(fixed, runCheck){
   clearBoardDom();
+  zeroObstacles();
   for(let r=0;r<N;r++) for(let c=0;c<N;c++) createTile(r, c, rint(COLORS.length));
   let ok = false, guard = 0;
   while(!ok && guard++ < 500){
@@ -2131,7 +2688,12 @@ window.__game = {
   state(){
     return {
       stage: stageIdx, moves, busy, cell,
-      goals: goals.map(g => ({ color: g.color, have: g.have, need: g.need })),
+      diff: currentCfg ? currentCfg.diff : "normal",
+      endless: !!(currentCfg && currentCfg.endless),
+      maxStage, runScore, totalScore,
+      goals: goals.map(g => ({ type: g.type || "color", color: g.color, special: g.special, have: g.have, need: g.need })),
+      ice: ice.map(row => row.slice()),
+      crate: crate.map(row => row.slice()),
       items: { hammer: items.hammer, shuffle: items.shuffle },
       hammerMode,
       modalOpen: !modalEl.classList.contains("hidden"),
@@ -2185,6 +2747,24 @@ window.__game = {
   },
   setMoves(n){ moves = n|0; updateHUD(); },
   setGoalsHave(color, have){ const g = goals.find(g => g.color === color); if(g){ g.have = have; updateHUD(); } },
+  stageConfig(i){ return JSON.parse(JSON.stringify(getStageConfig(i))); },
+  progress(){ return { maxStage, stageIdx, totalScore }; },
+  setIce(r, c, layers){ if(!inB(r, c)) return false; ice[r][c] = Math.max(0, Math.min(2, layers|0)); renderDeco(); return true; },
+  setCrate(r, c, layers){
+    if(!inB(r, c)) return false;
+    layers = layers|0;
+    if(layers > 0){
+      const t = grid[r][c];
+      if(t){ grid[r][c] = null; removeTile(t); }
+      crate[r][c] = Math.max(0, Math.min(2, layers));
+    } else crate[r][c] = 0;
+    renderDeco(); return true;
+  },
+  clearObstacles(){ zeroObstacles(); },
+  useHammerOnCrate(r, c){ return useHammerOnCrate(r, c); },
+  damageIce(r, c, why){ return damageIce(r, c, why); },
+  damageCrate(r, c, why){ return damageCrate(r, c, why); },
+  setGoalProgress(i, have){ if(goals[i]){ goals[i].have = Math.max(0, have|0); updateHUD(); } return goals[i] ? goals[i].have : null; },
   debugWin(){ goals.forEach(g => { g.have = g.need; }); updateHUD(); showStageClear(); },
   debugFail(){ moves = 0; updateHUD(); showFail(); },
   async debugDeadlock(){
@@ -2198,6 +2778,7 @@ window.__game = {
   /* deterministic demo board for the combo shot: laserH at (3,0), swap right to fire; latent triple in row 2 */
   demoCombo(){
     clearBoardDom();
+    zeroObstacles();
     for(let r=0;r<N;r++) for(let c=0;c<N;c++) createTile(r,c,colorAvoiding(r,c));
     // rule out accidents: regenerate until no runs & a hint exists
     let guard=0;
@@ -2228,6 +2809,7 @@ window.__game = {
     // swap (3,0)->(3,1): vertical colour-4 triple at col0 rows 3..5 → clear → the colour-5 tile at (0,0) falls to (3,0)
     // and lines up with (3,1),(3,2) colour-5 → deterministic cascade ×2 (for the pitch-rise check)
     clearBoardDom();
+    zeroObstacles();
     for(let r=0;r<N;r++) for(let c=0;c<N;c++) createTile(r, c, rint(COLORS.length));
     let ok = false, guard = 0;
     while(!ok && guard++ < 500){
@@ -2250,10 +2832,30 @@ window.__game = {
 };
 
 /* ==================== boot ==================== */
-preloadSprites();
-layout();
-startStage(0);
-setInterval(idleSparkTick, 380);
+(function boot(){
+  preloadSprites();
+  layout();
+  let saved = null;
+  try{
+    const raw = localStorage.getItem(PROG_KEY);
+    if(raw){ const o = JSON.parse(raw); if(o && typeof o === "object") saved = o; }
+  }catch(e){ saved = null; }
+  if(saved){
+    maxStage = Math.max(1, Number(saved.maxStage) || 1);
+    totalScore = Math.max(0, Number(saved.totalScore) || 0);
+  }
+  let idx = saved ? Math.max(0, Number(saved.stageIdx) || 0) : 0;
+  let fromQuery = false;
+  try{
+    const qs = new URLSearchParams(location.search).get("stage");
+    if(qs !== null && qs !== "" && isFinite(parseInt(qs, 10))){
+      idx = Math.max(0, parseInt(qs, 10) - 1);
+      fromQuery = true;              // QA / visual jump: look at a stage without overwriting the saved run
+    }
+  }catch(e){}
+  startStage(idx, { save: !fromQuery });
+  setInterval(idleSparkTick, 380);
+})();
 
 })();
 </script>
