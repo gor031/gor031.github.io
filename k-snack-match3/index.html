@@ -97,7 +97,9 @@
   .tip{text-align:center; font-size:11px; font-weight:700; color:#A57E52; padding:9px 8px 0; letter-spacing:.005em; white-space:nowrap;}
 
   /* ---------- board ---------- */
-  .board-area{flex:1; display:flex; align-items:center; justify-content:center; min-height:0; position:relative; z-index:2; padding:6px 0;}
+  /* 보드는 하단 dock 바로 위에 붙이고(flex-end + 8px), 남는 세로 공간은 전부 보드 위(상단 셰프 자리)로 보낸다.
+     세로 가운데 정렬이면 좁은 모바일 뷰포트에서 보드 위 여유가 절반으로 줄어 셰프가 작아진다. */
+  .board-area{flex:1; display:flex; align-items:flex-end; justify-content:center; min-height:0; position:relative; z-index:2; padding:6px 0 8px;}
 
   /* ---------- 🐾 상단 동물 셰프 4인방 (front-facing) — HUD 아래 · 보드 나무 프레임 위 ----------
      #chefSquad 는 .board-area 안의 absolute 레이어. top/width/--chefH/--chop/--cbonk 는 layoutChefSquad() 가 계산.
@@ -548,9 +550,22 @@ const sfx = (function(){
 })();
 
 /* ==================== layout ==================== */
+const CHEF_MAX_H = 104;   // 상단 동물 셰프 4인방 최대 높이(px) — 넉넉한 화면
+const CHEF_MIN_H = 72;    // 좁은 모바일 뷰포트(주소창 포함 360x660·390x700 등)에서도 확보할 최소 높이
+const CHEF_LIFT  = 0.58;  // cheer-big 정점에서 머리가 솟는 최대 비율(chefH 기준): cbonk*1.4 + cheer·breathe·sway·hop 이 겹칠 때(실측 0.578)
 function layout(){
   const avail = Math.min(window.innerWidth, 430) - 16 /*frame margin*/ - 16 /*frame padding*/;
-  cell = Math.floor((avail - (N-1)*GAP) / N);
+  const wCell = Math.floor((avail - (N-1)*GAP) / N);
+  // 세로 예산으로도 cell 을 제한: .board-area 안에 보드 프레임(N*cell+(N-1)*GAP+16) +
+  //   셰프 존(최소 셰프 CHEF_MIN_H + hop/cheer 머리 여유 + 5px)이 들어가야 한다.
+  //   뷰포트 높이가 좁으면(예: 360x660·390x700) 보드를 살짝 줄여 셰프가 26~46px 로 무너지지 않게 한다.
+  const areaH = boardAreaEl.clientHeight;                       // flex:1 로 남은 영역(패딩 포함)
+  const padB = parseFloat(getComputedStyle(boardAreaEl).paddingBottom) || 0;
+  const minGap = Math.ceil(CHEF_MIN_H * (1 + CHEF_LIFT) + 5 - Math.max(2, Math.round(CHEF_MIN_H * 0.035)));
+  const hCell = Math.floor((areaH - padB - minGap - 16 - (N-1)*GAP) / N);
+  cell = wCell;
+  if(areaH > 0 && hCell < cell) cell = hCell;
+  cell = Math.max(34, cell);                                    // 극단적으로 낮은 화면용 하한
   boardPx = N*cell + (N-1)*GAP;
   document.documentElement.style.setProperty("--cell", cell+"px");
   boardEl.style.width = boardPx+"px";
@@ -607,17 +622,25 @@ function buildChefSquad(){
     chefSquadEl.appendChild(chef);
   }
 }
-/* HUD 아래 ~ 보드 위 빈 공간에 맞춰 크기·위치 결정 (보드 세로 가운데 정렬 기준으로 계산) */
+/* 보드 프레임 윗면에 발을 살짝 걸친 4인방 — 보드 위(프레임~HUD 사이) 여유 공간으로 크기·위치 결정.
+   보드는 .board-area 하단(dock 바로 위)에 붙어 있어 여유 공간이 전부 위로 오므로 좁은 화면에서도 크게 유지된다. */
 function layoutChefSquad(){
   if(!chefSquadEl || !chefSquadEl.children.length) return;
   const cf = chefFrontCfg(); if(!cf) return;
   const ar = boardAreaEl.getBoundingClientRect(), fr = boardFrame.getBoundingClientRect();
   const gap = fr.top - ar.top;                                  // 보드 프레임 위쪽 여유
-  const h = Math.max(26, Math.min(92, Math.floor(gap - 16)));   // 뜀박질 머리 여유 16px
+  // 셰프 높이: CHEF_MAX_H(104) 까지 크게. gap 이 좁으면 hop·cheer-big 정점(머리 +CHEF_LIFT*h)까지
+  // .tip 아래에 머물도록 맞춘다(위쪽 5px 여유). 44px 은 극단적으로 낮은 화면용 하한.
+  let overlap = 3;
+  let h = CHEF_MAX_H;
+  for(let i=0;i<2;i++){
+    const fit = Math.floor((gap + overlap - 5) / (1 + CHEF_LIFT));
+    h = Math.max(44, Math.min(CHEF_MAX_H, fit));
+    overlap = Math.max(2, Math.round(h * 0.035));               // 발이 나무 프레임 윗면에 살짝
+  }
   let totalW = 0;
   for(const ch of chefSquadEl.children){ const id = ch.dataset.chef; totalW += ((cf.w && cf.w[id]) ? cf.w[id] : 108) / (cf.h || 160) * h; }
-  const w = Math.round(Math.min(fr.width - 44, totalW * 1.34));
-  const overlap = Math.max(2, Math.round(h * 0.035));           // 발이 나무 프레임 윗면에 살짝
+  const w = Math.round(Math.min(fr.width - 28, totalW * 1.34));
   chefSquadEl.style.setProperty("--chefH", h + "px");
   chefSquadEl.style.setProperty("--chop", (h * 0.10).toFixed(1) + "px");
   chefSquadEl.style.setProperty("--cbonk", (h * 0.165).toFixed(1) + "px");
