@@ -989,7 +989,8 @@ function spawnChef(f){
     startDx = (br.left - 2 - rightExt) - p.x;
   } else {
     // rotated 90° clockwise: the body sits above the orb → enters from the top edge of the column, slides down
-    startDy = (br.top - 2 + orbBX) - p.y;
+    const dyn = (br.top - 2 + orbBX) - p.y;       // sprite top flush with the board's top edge
+    startDy = Math.min(dyn, -dispW * 0.9);        // top rows: start fully above the board so he still arrives moving down
   }
   const ch = { id, meta, dir, ang, r: f.r, c: f.c, x: p.x, y: p.y, dispW, dispH, startDx, startDy,
                t: 0, phase: "enter", frame: "charge", orbX: orbBX, orbY: orbBY, drawX: p.x, drawY: p.y, alpha: 1 };
