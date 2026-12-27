@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>하루 다이어리 · 토끼 기분 스티커 다이어리</title>
+<meta name="description" content="오늘의 기분을 토끼 스티커로 남기는 다이어리. 사진과 한 줄 일기가 내 폰 브라우저에만 안전하게 저장돼요.">
+<meta name="theme-color" content="#FFF7F8">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="하루 다이어리">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="application-name" content="하루 다이어리">
+
+<!-- OpenGraph / KakaoTalk link preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하루 다이어리">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="하루 다이어리 · 토끼 기분 스티커 다이어리">
+<meta property="og:description" content="오늘의 기분을 토끼 스티커로 남기는 다이어리. 사진과 한 줄 일기가 내 폰 브라우저에만 안전하게 저장돼요.">
+<meta property="og:url" content="https://gor031.github.io/daily-diary/">
+<meta property="og:image" content="https://gor031.github.io/daily-diary/og.png">
+<meta property="og:image:secure_url" content="https://gor031.github.io/daily-diary/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하루 다이어리 — 토끼 스티커 다이어리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하루 다이어리 · 토끼 기분 스티커 다이어리">
+<meta name="twitter:description" content="오늘의 기분을 토끼 스티커로 남기는 다이어리.">
+<meta name="twitter:image" content="https://gor031.github.io/daily-diary/og.png">
+
+<!-- Fonts: Jua + Gaegu (Google Fonts), Pretendard (jsDelivr) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --bg: #FFF7F8;
+  --surface: #FFFFFF;
+  --soft: #FFF0F3;
+  --soft-warm: #FFF6EE;
+  --ink: #4A3038;
+  --ink-sub: #8A6570;
+  --ink-muted: #B898A2;
+  --line: #F5DFE5;
+  --accent: #E87495;
+  --accent-deep: #D45B7F;
+  --accent-soft: #FFEAF0;
+  --danger: #D8566D;
+  --danger-soft: #FFECEF;
+  --shadow: 0 8px 24px rgba(215, 120, 148, 0.12);
+  --shadow-sm: 0 4px 12px rgba(215, 120, 148, 0.10);
+  --radius: 24px;
+  --m-good-bg: #FFF5E0; --m-good-fg: #C97D2E;
+  --m-calm-bg: #ECF8F0; --m-calm-fg: #4B916C;
+  --m-excited-bg: #FFE7EF; --m-excited-fg: #CE567A;
+  --m-tired-bg: #EEF3FC; --m-tired-fg: #60769E;
+  --m-thoughtful-bg: #F5EEFE; --m-thoughtful-fg: #8760B0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #22181C;
+    --surface: #2F2127;
+    --soft: #3B2931;
+    --soft-warm: #3A2C28;
+    --ink: #FAEDF1;
+    --ink-sub: #D6B8C2;
+    --ink-muted: #A68692;
+    --line: rgba(242, 168, 190, 0.16);
+    --accent: #F094B0;
+    --accent-deep: #DE7898;
+    --accent-soft: rgba(240, 148, 176, 0.18);
+    --danger: #F28B9E;
+    --danger-soft: rgba(242, 139, 158, 0.16);
+    --shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+    --m-good-bg: rgba(240, 178, 98, 0.22); --m-good-fg: #F7CA8D;
+    --m-calm-bg: rgba(118, 186, 146, 0.22); --m-calm-fg: #A8DFC0;
+    --m-excited-bg: rgba(240, 138, 168, 0.24); --m-excited-fg: #F9B3C7;
+    --m-tired-bg: rgba(132, 154, 192, 0.22); --m-tired-fg: #BCCDF0;
+    --m-thoughtful-bg: rgba(168, 132, 206, 0.22); --m-thoughtful-fg: #DAC1F2;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+}
+
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+
+/* ---------- TOP GREETING BAR (Minimal & Cute) ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero-greet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.hero-greet img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  animation: bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(215, 120, 148, 0.20));
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: "Jua", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+
+.hero-sub {
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-sub);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.streak-pill {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  color: var(--accent-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.streak-pill:active { transform: scale(0.95); }
+
+/* ---------- VIEWS ---------- */
+.view { display: none; }
+.view.active { display: block; animation: rise 0.24s ease; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- HOME: STICKER CALENDAR ---------- */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.month-title {
+  font-family: "Jua", sans-serif;
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nav-arrows { display: flex; gap: 6px; }
+
+.round-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--accent-deep);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.round-btn:active { transform: scale(0.90); }
+
+.cal-card {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 16px 12px 14px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--line);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px 4px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding-bottom: 6px;
+}
+
+.cal-dow:first-child { color: #E07090; }
+.cal-dow:last-child { color: #7C92C4; }
+
+.cal-cell {
+  aspect-ratio: 1 / 1.18;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 2px 2px;
+  gap: 1px;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.cal-cell.empty { cursor: default; }
+.cal-cell:not(.empty):active { transform: scale(0.90); }
+
+.cal-cell .day-num {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--ink-sub);
+}
+
+.cal-cell.today {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cal-cell.today .day-num {
+  color: var(--accent-deep);
+  font-weight: 800;
+}
+
+.cal-cell.has-entry {
+  background: var(--soft);
+}
+
+.cal-cell .empty-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--line);
+  margin-top: 2px;
+}
+
+.cal-cell img.cal-sticker {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  margin-top: 1px;
+  filter: drop-shadow(0 2px 3px rgba(215, 120, 148, 0.18));
+}
+
+/* Monthly Mood Counter Bar (DailyBean signature) */
+.mood-summary {
+  margin-top: 14px;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 12px 10px;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.sum-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sum-item img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.sum-item .cnt {
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.sum-item .lbl {
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Selected Day Quick Preview Card below Calendar */
+.preview-card {
+  margin-top: 14px;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 16px;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.preview-card:active { transform: scale(0.985); }
+
+.preview-card img.p-sticker {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.preview-meta { flex: 1; min-width: 0; }
+
+.preview-date {
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  color: var(--accent-deep);
+}
+
+.preview-text {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.preview-sub {
+  font-size: 12.5px;
+  color: var(--ink-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-cta {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: "Jua", sans-serif;
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+/* ---------- WRITE: MODULAR SEPARATE CARDS ---------- */
+.write-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.date-chip-wrap {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-family: "Jua", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.date-chip span.dow {
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.date-chip-wrap input[type="date"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.card-block {
+  position: relative;
+  background: var(--surface);
+  border-radius: 26px;
+  padding: 18px 16px;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.card-block.pink {
+  background: var(--soft);
+}
+
+.card-block.warm {
+  background: var(--soft-warm);
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Jua", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.block-title img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.block-hint {
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.badge-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+/* Chunky bunny mood buttons */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mood-btn {
+  border: 2px solid transparent;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 8px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1.5, 0.36, 1), border-color 0.15s ease, background 0.15s ease;
+}
+
+.mood-btn img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  transition: transform 0.2s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+.mood-btn span {
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.mood-btn.selected {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(215, 120, 148, 0.18);
+}
+
+.mood-btn.selected img { transform: scale(1.12); }
+
+.mood-btn[data-mood="good"].selected { background: var(--m-good-bg); border-color: var(--m-good-fg); }
+.mood-btn[data-mood="calm"].selected { background: var(--m-calm-bg); border-color: var(--m-calm-fg); }
+.mood-btn[data-mood="excited"].selected { background: var(--m-excited-bg); border-color: var(--m-excited-fg); }
+.mood-btn[data-mood="tired"].selected { background: var(--m-tired-bg); border-color: var(--m-tired-fg); }
+.mood-btn[data-mood="thoughtful"].selected { background: var(--m-thoughtful-bg); border-color: var(--m-thoughtful-fg); }
+
+/* Horizontal Polaroid tray */
+.photo-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.photo-slot {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 5px 5px 14px;
+  box-shadow: 0 6px 14px rgba(180, 110, 130, 0.16);
+  transform: rotate(-1.5deg);
+}
+
+.photo-slot:nth-child(2) { transform: rotate(1.5deg); }
+.photo-slot:nth-child(3) { transform: rotate(-1deg); }
+
+.photo-slot img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  cursor: pointer;
+}
+
+.photo-del {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(74, 48, 56, 0.72);
+  color: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.photo-add {
+  aspect-ratio: 1 / 1.1;
+  border-radius: 18px;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-add img { width: 34px; height: 34px; object-fit: contain; }
+.photo-add input { display: none; }
+
+/* Inputs */
+.text-input, .text-area {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.text-input:focus, .text-area:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.text-input::placeholder, .text-area::placeholder { color: var(--ink-muted); }
+
+.text-area {
+  min-height: 118px;
+  resize: vertical;
+  margin-top: 10px;
+}
+
+.save-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.btn-save {
+  flex: 1;
+  min-height: 54px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F399B4 0%, #E06B8E 100%);
+  color: #FFFFFF;
+  font-family: "Jua", sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(224, 107, 142, 0.30);
+}
+
+.btn-save:active { transform: scale(0.97); }
+
+.btn-del {
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.confirm-strip {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--danger-soft);
+  border: 1.5px solid var(--danger);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.confirm-strip.show { display: flex; }
+
+.chip-sm {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-sm.danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+
+.sticker-corner-float {
+  position: absolute;
+  right: 12px;
+  top: -12px;
+  width: 48px;
+  height: auto;
+  transform: rotate(12deg);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(215, 120, 148, 0.20));
+}
+
+/* ---------- ALBUM / TIMELINE ---------- */
+.list-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.seg {
+  display: flex;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.seg button {
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: "Jua", sans-serif;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.seg button.active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.album-item {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 8px 8px 12px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+}
+
+.album-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.album-cap {
+  margin-top: 8px;
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-date { font-size: 11.5px; color: var(--ink-muted); }
+
+.entry-stack { display: flex; flex-direction: column; gap: 12px; }
+
+.entry-item {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 15px;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.entry-date { font-family: "Jua", sans-serif; font-size: 15.5px; }
+
+.entry-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px 2px 5px;
+  border-radius: 999px;
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.entry-mood-pill img { width: 22px; height: 22px; object-fit: contain; }
+
+.entry-line { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.entry-body { font-size: 13.5px; color: var(--ink-sub); margin: 0; white-space: pre-wrap; }
+
+.entry-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.entry-thumbs img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.empty-box {
+  background: var(--surface);
+  border-radius: 26px;
+  padding: 36px 20px;
+  text-align: center;
+  border: 2px dashed var(--line);
+}
+
+.empty-box img {
+  width: 108px;
+  height: auto;
+  margin-bottom: 8px;
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.empty-box .t { font-family: "Jua", sans-serif; font-size: 18px; }
+.empty-box .s { font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif; font-size: 15px; color: var(--ink-sub); margin-top: 3px; }
+
+/* ---------- BOTTOM NAV WITH RAISED + FAB (DailyBean / MOODA style) ---------- */
+.nav-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  z-index: 40;
+}
+
+.nav-pill {
+  max-width: 380px;
+  margin: 0 auto;
+  pointer-events: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(215, 120, 148, 0.22);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 6px 10px;
+  gap: 6px;
+}
+
+.tab-btn {
+  min-height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: "Jua", sans-serif;
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab-btn.active { color: var(--accent-deep); }
+.tab-btn svg { width: 20px; height: 20px; }
+
+.fab-write {
+  width: 56px;
+  height: 56px;
+  margin-top: -22px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: linear-gradient(135deg, #F59AB6 0%, #E06B8E 100%);
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(224, 107, 142, 0.36);
+}
+
+.fab-write:active { transform: scale(0.92); }
+
+/* Toast & Lightbox */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(12px);
+  background: #4A3038;
+  color: #FFF7F9;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 22, 26, 0.90);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 80;
+}
+
+.lightbox.show { display: flex; }
+.lightbox img { max-width: 100%; max-height: 84vh; border-radius: 10px; border: 6px solid #FFFFFF; }
+
+.lightbox-x {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ---------- BACKUP / RESTORE PILLS (bottom of 추억 view) ---------- */
+.backup-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-family: "Jua", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-btn svg { width: 14px; height: 14px; }
+.pill-btn:active { transform: scale(0.95); }
+
+.backup-note {
+  text-align: center;
+  font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  padding: 0 12px 6px;
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Minimal Cute Greeting Top Bar -->
+  <header class="topbar">
+    <div class="hero-greet">
+      <img src="assets/bunny-hero.webp" alt="하루 토끼">
+      <div style="min-width:0;">
+        <h1 class="hero-title">하루 다이어리</h1>
+        <div class="hero-sub" id="heroSub">오늘 하루는 어땠나요?</div>
+      </div>
+    </div>
+    <button type="button" class="streak-pill" id="todayJumpBtn">오늘</button>
+  </header>
+
+  <!-- TAB 1 (HOME): STICKER CALENDAR -->
+  <section class="view active" id="viewCal">
+    <div class="month-nav">
+      <div class="month-title" id="calTitle">2026년 12월</div>
+      <div class="nav-arrows">
+        <button type="button" class="round-btn" id="calPrevBtn" aria-label="이전 달">‹</button>
+        <button type="button" class="round-btn" id="calNextBtn" aria-label="다음 달">›</button>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="mood-summary" id="moodSummary"></div>
+
+    <div class="preview-card" id="previewCard">
+      <img class="p-sticker" id="previewImg" src="assets/mood-excited.webp" alt="">
+      <div class="preview-meta">
+        <div class="preview-date" id="previewDate">오늘</div>
+        <div class="preview-text" id="previewText">아직 오늘 기록이 없어요</div>
+        <div class="preview-sub" id="previewSub">눌러서 토끼 스티커랑 사진 남겨 보세요</div>
+      </div>
+      <div class="preview-cta" id="previewCta">쓰기</div>
+    </div>
+  </section>
+
+  <!-- TAB 2 (FAB +): MODULAR WRITE CARDS -->
+  <section class="view" id="viewWrite">
+    <div class="write-head">
+      <button type="button" class="round-btn" id="prevDayBtn" aria-label="이전 날">‹</button>
+      <div class="date-chip-wrap">
+        <div class="date-chip">
+          <span id="dateText">2026.12.27</span>
+          <span class="dow" id="dateDow">일요일</span>
+        </div>
+        <input type="date" id="datePicker" aria-label="날짜 선택">
+      </div>
+      <button type="button" class="round-btn" id="nextDayBtn" aria-label="다음 날">›</button>
+    </div>
+
+    <!-- Card 1: Mood -->
+    <div class="card-block">
+      <img class="sticker-corner-float" src="assets/sticker-blossom.webp" alt="">
+      <div class="block-head">
+        <div class="block-title">오늘의 기분</div>
+        <span class="badge-status" id="savedBadge">새 기록</span>
+      </div>
+      <div class="mood-grid" id="moodGrid">
+        <button type="button" class="mood-btn" data-mood="good"><img src="assets/mood-good.webp" alt=""><span>행복</span></button>
+        <button type="button" class="mood-btn" data-mood="calm"><img src="assets/mood-calm.webp" alt=""><span>평온</span></button>
+        <button type="button" class="mood-btn" data-mood="excited"><img src="assets/mood-excited.webp" alt=""><span>설렘</span></button>
+        <button type="button" class="mood-btn" data-mood="tired"><img src="assets/mood-tired.webp" alt=""><span>피곤</span></button>
+        <button type="button" class="mood-btn" data-mood="thoughtful"><img src="assets/mood-thoughtful.webp" alt=""><span>감성</span></button>
+      </div>
+    </div>
+
+    <!-- Card 2: Photos -->
+    <div class="card-block pink">
+      <div class="block-head">
+        <div class="block-title"><img src="assets/sticker-camera.webp" alt="">오늘의 사진</div>
+        <span class="block-hint" id="photoHint">0 / 3장</span>
+      </div>
+      <div class="photo-tray" id="photoTray"></div>
+    </div>
+
+    <!-- Card 3: Journal -->
+    <div class="card-block">
+      <div class="block-head">
+        <div class="block-title">오늘의 이야기</div>
+        <span class="block-hint">짧아도 좋아요</span>
+      </div>
+      <input type="text" class="text-input" id="oneLineInput" maxlength="80" placeholder="오늘 한 줄 요약">
+      <textarea class="text-area" id="bodyInput" placeholder="오늘 있었던 일, 기분, 스친 생각들을 편하게 적어 보세요."></textarea>
+    </div>
+
+    <!-- Card 4: Good Thing -->
+    <div class="card-block warm">
+      <div class="block-head">
+        <div class="block-title"><img src="assets/sticker-cafe.webp" alt="">좋았던 순간 · 고마운 사람</div>
+      </div>
+      <input type="text" class="text-input" id="goodInput" maxlength="120" placeholder="작은 설렘 하나만 남겨도 좋아요">
+    </div>
+
+    <div class="save-bar">
+      <button type="button" class="btn-del" id="delBtn" style="display:none;">삭제</button>
+      <button type="button" class="btn-save" id="saveBtn">저장하기</button>
+    </div>
+
+    <div class="confirm-strip" id="confirmStrip">
+      <span>이 날 기록을 지울까요?</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="chip-sm" id="cancelDelBtn">취소</button>
+        <button type="button" class="chip-sm danger" id="confirmDelBtn">지우기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ALBUM / FEED -->
+  <section class="view" id="viewList">
+    <div class="list-bar">
+      <input type="search" class="search-box" id="searchInput" placeholder="기록·고마운 사람 검색">
+      <div class="seg">
+        <button type="button" class="active" data-mode="album">사진첩</button>
+        <button type="button" data-mode="cards">일기장</button>
+      </div>
+    </div>
+    <div id="listWrap"></div>
+    <div class="backup-bar">
+      <button type="button" class="pill-btn" id="backupBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>백업</button>
+      <button type="button" class="pill-btn" id="restoreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M7 14l5-5 5 5"/><path d="M5 3h14"/></svg>복원</button>
+      <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+    </div>
+    <div class="backup-note">기록은 이 기기 브라우저에만 저장돼요 · 백업으로 옮길 수 있어요</div>
+  </section>
+</div>
+
+<!-- Bottom Nav with Raised Center + FAB -->
+<div class="nav-dock">
+  <nav class="nav-pill" aria-label="메뉴">
+    <button type="button" class="tab-btn active" data-tab="cal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>달력</span>
+    </button>
+    <button type="button" class="fab-write" id="fabWriteBtn" aria-label="기록 쓰기">+</button>
+    <button type="button" class="tab-btn" data-tab="list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>추억</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-x" id="lightboxX" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="사진 크게 보기">
+</div>
+
+<script>
+// PWA: makes Android Chrome treat this as an installable standalone app (no URL bar).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+<script>
+(function () {
+  var LS_PREFIX = "day_";          // legacy localStorage keys (auto-migrated into IndexedDB)
+  var DB_NAME = "daily_diary_v1";
+  var STORE_NAME = "entries";
+  var DB_VERSION = 1;
+  var MAX_PHOTOS = 3;
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  var MOODS = ["good", "calm", "excited", "tired", "thoughtful"];
+  var MOOD_META = {
+    good: { label: "행복", bg: "var(--m-good-bg)", fg: "var(--m-good-fg)" },
+    calm: { label: "평온", bg: "var(--m-calm-bg)", fg: "var(--m-calm-fg)" },
+    excited: { label: "설렘", bg: "var(--m-excited-bg)", fg: "var(--m-excited-fg)" },
+    tired: { label: "피곤", bg: "var(--m-tired-bg)", fg: "var(--m-tired-fg)" },
+    thoughtful: { label: "감성", bg: "var(--m-thoughtful-bg)", fg: "var(--m-thoughtful-fg)" }
+  };
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseDate(s) { var p = s.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function shiftDate(s, delta) { var d = parseDate(s); d.setDate(d.getDate() + delta); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fmt(s) { var d = parseDate(s); return { text: d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()), dow: DOW[d.getDay()] + "요일", shortDow: DOW[d.getDay()] }; }
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  // ---------- STORAGE: IndexedDB (daily_diary_v1 / entries, keyPath "date" = YYYY-MM-DD) ----------
+  // Async IDB is loaded once into an in-memory `cache`; rendering reads the cache synchronously.
+  var cache = {};          // "YYYY-MM-DD" -> entry
+  var idb = null;          // IDBDatabase when available
+  var backend = "memory";  // "indexeddb" | "localstorage" | "memory"
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function normalizeEntry(raw, fallbackDate) {
+    var e = (raw && typeof raw === "object") ? raw : {};
+    var ds = (typeof e.date === "string" && DATE_RE.test(e.date)) ? e.date : fallbackDate;
+    return {
+      date: ds,
+      mood: (e.mood && MOOD_META[e.mood]) ? e.mood : "excited",
+      oneLine: typeof e.oneLine === "string" ? e.oneLine : "",
+      body: typeof e.body === "string" ? e.body : "",
+      goodThing: typeof e.goodThing === "string" ? e.goodThing : "",
+      photos: Array.isArray(e.photos) ? e.photos.filter(function (p) { return typeof p === "string" && p; }).slice(0, MAX_PHOTOS) : [],
+      updatedAt: (typeof e.updatedAt === "string" && e.updatedAt) ? e.updatedAt : new Date().toISOString()
+    };
+  }
+
+  function openDB() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error("indexeddb-unavailable")); return; }
+      var req;
+      try { req = window.indexedDB.open(DB_NAME, DB_VERSION); } catch (err) { reject(err); return; }
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; reject(new Error("indexeddb-timeout")); } }, 3500);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          var os = db.createObjectStore(STORE_NAME, { keyPath: "date" });
+          os.createIndex("updatedAt", "updatedAt", { unique: false });
+        }
+      };
+      req.onsuccess = function () {
+        if (settled) { try { req.result.close(); } catch (err) {} return; }
+        settled = true; clearTimeout(timer); resolve(req.result);
+      };
+      req.onerror = function () { if (settled) return; settled = true; clearTimeout(timer); reject(req.error || new Error("indexeddb-open-failed")); };
+      req.onblocked = function () {};
+    });
+  }
+
+  function idbGetAll() {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = idb.transaction(STORE_NAME, "readonly");
+        var req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = function () { resolve(req.result || []); };
+        req.onerror = function () { reject(req.error || new Error("indexeddb-read-failed")); };
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function idbBulkPut(entries) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = idb.transaction(STORE_NAME, "readwrite");
+        var os = tx.objectStore(STORE_NAME);
+        entries.forEach(function (e) { os.put(e); });
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { reject(tx.error || new Error("indexeddb-write-failed")); };
+        tx.onabort = function () { reject(tx.error || new Error("indexeddb-write-aborted")); };
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function idbDelete(date) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = idb.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(date);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { reject(tx.error || new Error("indexeddb-delete-failed")); };
+        tx.onabort = function () { reject(tx.error || new Error("indexeddb-delete-aborted")); };
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function lsGetAll() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LS_PREFIX) === 0) {
+          var ds = k.slice(LS_PREFIX.length);
+          if (!DATE_RE.test(ds)) continue;
+          var raw = null;
+          try { raw = JSON.parse(localStorage.getItem(k)); } catch (err) { raw = null; }
+          if (raw) out.push(normalizeEntry(raw, ds));
+        }
+      }
+    } catch (err) {}
+    return out;
+  }
+  function lsPut(entry) { localStorage.setItem(LS_PREFIX + entry.date, JSON.stringify(entry)); }
+  function lsDelete(date) { localStorage.removeItem(LS_PREFIX + date); }
+
+  // Silently move legacy localStorage `day_YYYY-MM-DD` entries into IndexedDB (newer copy wins).
+  function migrateLegacyLocalStorage() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LS_PREFIX) === 0 && DATE_RE.test(k.slice(LS_PREFIX.length))) keys.push(k);
+      }
+    } catch (err) { return Promise.resolve(0); }
+    if (!keys.length) return Promise.resolve(0);
+    var toPut = [];
+    var removeAfter = [];
+    keys.forEach(function (k) {
+      var ds = k.slice(LS_PREFIX.length);
+      var raw = null;
+      try { raw = JSON.parse(localStorage.getItem(k)); } catch (err) { raw = null; }
+      if (!raw) return;
+      var entry = normalizeEntry(raw, ds);
+      var existing = cache[ds];
+      if (!existing) {
+        toPut.push(entry); cache[ds] = entry; removeAfter.push(k);
+      } else if ((entry.updatedAt || "") > (existing.updatedAt || "")) {
+        toPut.push(entry); cache[ds] = entry; removeAfter.push(k);
+      } else if ((entry.updatedAt || "") === (existing.updatedAt || "")) {
+        removeAfter.push(k);
+      }
+    });
+    var done = toPut.length ? idbBulkPut(toPut) : Promise.resolve();
+    return done.then(function () {
+      removeAfter.forEach(function (k) { try { localStorage.removeItem(k); } catch (err) {} });
+      return toPut.length;
+    }).catch(function () { return 0; });
+  }
+
+  function loadAll() {
+    function useLocalStorageFallback() {
+      if (idb) { try { idb.close(); } catch (err) {} }
+      idb = null; backend = "localstorage";
+      cache = {};
+      lsGetAll().forEach(function (e) { cache[e.date] = e; });
+      return Promise.resolve(0);
+    }
+    if (!window.indexedDB) return useLocalStorageFallback();
+    return openDB().then(function (db) {
+      idb = db; backend = "indexeddb";
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (err) {}
+      return idbGetAll();
+    }).then(function (list) {
+      cache = {};
+      list.forEach(function (e) { if (e && e.date) cache[e.date] = normalizeEntry(e, e.date); });
+      return migrateLegacyLocalStorage();
+    }).catch(function () { return useLocalStorageFallback(); });
+  }
+
+  function readEntry(ds) { return cache[ds] || null; }
+  function allEntries() {
+    return Object.keys(cache).map(function (ds) { return cache[ds]; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  }
+  function saveEntry(entry) {
+    if (idb) return idbBulkPut([entry]).then(function () { cache[entry.date] = entry; });
+    try { lsPut(entry); cache[entry.date] = entry; return Promise.resolve(); }
+    catch (err) { return Promise.reject(err); }
+  }
+  function removeEntry(ds) {
+    delete cache[ds];
+    if (idb) return idbDelete(ds).catch(function () {});
+    try { lsDelete(ds); } catch (err) {}
+    return Promise.resolve();
+  }
+  function restoreEntries(list) {
+    var put;
+    if (idb) {
+      put = idbBulkPut(list);
+    } else {
+      try { list.forEach(lsPut); put = Promise.resolve(); } catch (err) { put = Promise.reject(err); }
+    }
+    return put.then(function () { list.forEach(function (e) { cache[e.date] = e; }); });
+  }
+
+  // ---------- BACKUP / RESTORE (.json) ----------
+  function exportBackup() {
+    var entries = allEntries().slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var payload = {
+      app: "haru-diary", version: 1, exportedAt: new Date().toISOString(),
+      count: entries.length, entries: entries
+    };
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "haru-diary-backup-" + todayStr() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (err) {} }, 1500);
+      toast(entries.length ? entries.length + "개 기록을 백업 파일로 내보냈어요" : "빈 백업 파일을 내보냈어요");
+    } catch (err) { toast("백업 파일을 만들지 못했어요"); }
+  }
+
+  var restoreBusy = false;
+  function importBackupFile(file) {
+    if (!file || restoreBusy) return;
+    restoreBusy = true;
+    var reader = new FileReader();
+    reader.onerror = function () { restoreBusy = false; toast("백업 파일을 읽지 못했어요"); };
+    reader.onload = function () {
+      var parsed = null;
+      try { parsed = JSON.parse(String(reader.result || "")); } catch (err) { parsed = null; }
+      var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+      if (!list) { restoreBusy = false; toast("하루 다이어리 백업 파일이 아니에요"); return; }
+      var valid = [];
+      list.forEach(function (raw) {
+        if (raw && typeof raw === "object" && typeof raw.date === "string" && DATE_RE.test(raw.date)) valid.push(normalizeEntry(raw, raw.date));
+      });
+      if (!valid.length) { restoreBusy = false; toast("복원할 기록이 없어요"); return; }
+      var overlap = valid.filter(function (e) { return !!cache[e.date]; }).length;
+      if (overlap > 0 && !window.confirm("이 폰에 이미 있는 " + overlap + "개 기록이 백업 파일 내용으로 바뀌어요. 복원할까요?")) {
+        restoreBusy = false; return;
+      }
+      restoreEntries(valid).then(function () {
+        restoreBusy = false;
+        toast(valid.length + "개 기록을 복원했어요!");
+        if (state.tab === "cal") renderCalendar();
+        if (state.tab === "list") renderList();
+        if (state.tab === "write") openWrite(state.date);
+      }).catch(function () {
+        restoreBusy = false; toast("복원에 실패했어요 · 다시 시도해 주세요");
+      });
+    };
+    reader.readAsText(file);
+  }
+
+  var t0 = todayStr();
+  var td = parseDate(t0);
+  var state = {
+    tab: "cal",
+    date: t0,
+    calYear: td.getFullYear(),
+    calMonth: td.getMonth(),
+    mood: "excited",
+    photos: [],
+    listMode: "album"
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+
+  function compress(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var max = 720, w = img.width, h = img.height;
+        if (w > max || h > max) {
+          if (w >= h) { h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateHero() {
+    var entries = allEntries();
+    var pCount = 0;
+    entries.forEach(function (e) { if (Array.isArray(e.photos)) pCount += e.photos.length; });
+    document.getElementById("heroSub").textContent = entries.length ? ("기록 " + entries.length + "일 · 사진 " + pCount + "장 모였어요") : "오늘 하루는 어땠나요?";
+    var streak = 0, cur = todayStr();
+    while (readEntry(cur)) { streak++; cur = shiftDate(cur, -1); }
+    document.getElementById("todayJumpBtn").textContent = streak > 0 ? ("연속 " + streak + "일") : "오늘로";
+  }
+
+  function renderPreview(ds) {
+    var e = readEntry(ds);
+    var f = fmt(ds);
+    document.getElementById("previewDate").textContent = (ds === todayStr() ? "오늘 · " : "") + f.text + " (" + f.shortDow + ")";
+    if (e) {
+      var mk = (e.mood && MOOD_META[e.mood]) ? e.mood : "calm";
+      document.getElementById("previewImg").src = "assets/mood-" + mk + ".webp";
+      document.getElementById("previewText").textContent = e.oneLine || e.body || (e.photos && e.photos.length ? ("사진 " + e.photos.length + "장") : "오늘의 기록");
+      document.getElementById("previewSub").textContent = e.goodThing ? ("좋았던 순간 · " + e.goodThing) : MOOD_META[mk].label + "한 하루";
+      document.getElementById("previewCta").textContent = "보기";
+    } else {
+      document.getElementById("previewImg").src = "assets/sticker-bear.webp";
+      document.getElementById("previewText").textContent = "아직 이 날 기록이 없어요";
+      document.getElementById("previewSub").textContent = "눌러서 토끼 스티커랑 사진 남겨 보세요";
+      document.getElementById("previewCta").textContent = "쓰기";
+    }
+  }
+
+  function renderCalendar() {
+    var y = state.calYear, m = state.calMonth;
+    document.getElementById("calTitle").textContent = y + "년 " + (m + 1) + "월";
+    var grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    DOW.forEach(function (d) {
+      var el = document.createElement("div");
+      el.className = "cal-dow"; el.textContent = d;
+      grid.appendChild(el);
+    });
+    var first = new Date(y, m, 1).getDay();
+    var last = new Date(y, m + 1, 0).getDate();
+    var today = todayStr();
+    var counts = { good: 0, calm: 0, excited: 0, tired: 0, thoughtful: 0 };
+
+    for (var i = 0; i < first; i++) {
+      var emp = document.createElement("div"); emp.className = "cal-cell empty"; grid.appendChild(emp);
+    }
+    for (var d = 1; d <= last; d++) {
+      (function (dn) {
+        var ds = y + "-" + pad(m + 1) + "-" + pad(dn);
+        var e = readEntry(ds);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-cell" + (ds === today ? " today" : "") + (e ? " has-entry" : "");
+        if (e) {
+          var mk = (e.mood && MOOD_META[e.mood]) ? e.mood : "calm";
+          counts[mk]++;
+          btn.innerHTML = '<span class="day-num">' + dn + '</span><img class="cal-sticker" src="assets/mood-' + mk + '.webp" alt="">';
+        } else {
+          btn.innerHTML = '<span class="day-num">' + dn + '</span><span class="empty-dot"></span>';
+        }
+        btn.addEventListener("click", function () {
+          state.date = ds;
+          renderPreview(ds);
+          openWrite(ds);
+        });
+        grid.appendChild(btn);
+      })(d);
+    }
+
+    var sumEl = document.getElementById("moodSummary");
+    sumEl.innerHTML = MOODS.map(function (mk) {
+      return '<div class="sum-item"><img src="assets/mood-' + mk + '.webp" alt=""><span class="cnt">' + counts[mk] + '</span><span class="lbl">' + MOOD_META[mk].label + '</span></div>';
+    }).join("");
+    renderPreview(state.date);
+    updateHero();
+  }
+
+  function renderMoods() {
+    var btns = document.querySelectorAll("#moodGrid .mood-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("selected", btns[i].getAttribute("data-mood") === state.mood);
+    }
+  }
+
+  function renderPhotos() {
+    var tray = document.getElementById("photoTray");
+    tray.innerHTML = "";
+    document.getElementById("photoHint").textContent = state.photos.length + " / " + MAX_PHOTOS + "장";
+    state.photos.forEach(function (src, idx) {
+      var slot = document.createElement("div");
+      slot.className = "photo-slot";
+      slot.innerHTML = '<img src="' + src + '" alt=""><button type="button" class="photo-del">×</button>';
+      slot.querySelector("img").addEventListener("click", function () {
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightbox").classList.add("show");
+      });
+      slot.querySelector(".photo-del").addEventListener("click", function () {
+        state.photos.splice(idx, 1); renderPhotos();
+      });
+      tray.appendChild(slot);
+    });
+    if (state.photos.length < MAX_PHOTOS) {
+      var add = document.createElement("label");
+      add.className = "photo-add";
+      add.innerHTML = '<img src="assets/sticker-camera.webp" alt=""><span>추가</span><input type="file" accept="image/*" multiple>';
+      add.querySelector("input").addEventListener("change", function (ev) {
+        var files = Array.prototype.slice.call(ev.target.files || []).slice(0, MAX_PHOTOS - state.photos.length);
+        files.forEach(function (f) {
+          compress(f, function (url) {
+            if (state.photos.length < MAX_PHOTOS) { state.photos.push(url); renderPhotos(); }
+          });
+        });
+      });
+      tray.appendChild(add);
+    }
+  }
+
+  function openWrite(ds) {
+    state.date = ds;
+    var f = fmt(ds);
+    document.getElementById("dateText").textContent = f.text;
+    document.getElementById("dateDow").textContent = f.dow;
+    document.getElementById("datePicker").value = ds;
+    document.getElementById("confirmStrip").classList.remove("show");
+    var e = readEntry(ds);
+    if (e) {
+      state.mood = e.mood || "excited";
+      state.photos = Array.isArray(e.photos) ? e.photos.slice(0, MAX_PHOTOS) : [];
+      document.getElementById("oneLineInput").value = e.oneLine || "";
+      document.getElementById("bodyInput").value = e.body || "";
+      document.getElementById("goodInput").value = e.goodThing || "";
+      document.getElementById("savedBadge").textContent = "저장됨";
+      document.getElementById("delBtn").style.display = "inline-flex";
+      document.getElementById("saveBtn").textContent = "수정 저장";
+    } else {
+      state.mood = "excited";
+      state.photos = [];
+      document.getElementById("oneLineInput").value = "";
+      document.getElementById("bodyInput").value = "";
+      document.getElementById("goodInput").value = "";
+      document.getElementById("savedBadge").textContent = "새 기록";
+      document.getElementById("delBtn").style.display = "none";
+      document.getElementById("saveBtn").textContent = "저장하기";
+    }
+    renderMoods();
+    renderPhotos();
+    switchTab("write");
+  }
+
+  function renderList() {
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    var items = allEntries().filter(function (it) {
+      if (!q) return true;
+      var hay = [it.date, it.oneLine, it.body, it.goodThing, (MOOD_META[it.mood] || {}).label].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    var wrap = document.getElementById("listWrap");
+    wrap.innerHTML = "";
+
+    if (state.listMode === "album") {
+      var pics = [];
+      items.forEach(function (it) {
+        (it.photos || []).forEach(function (src) {
+          pics.push({ date: it.date, src: src, cap: it.oneLine || it.goodThing || "오늘의 장면" });
+        });
+      });
+      if (!pics.length) {
+        wrap.innerHTML = '<div class="empty-box"><img src="assets/sticker-camera.webp" alt=""><div class="t">아직 담긴 사진이 없어요</div><div class="s">가운데 + 버튼 눌러서 사진 한 장 남겨 보세요!</div></div>';
+        return;
+      }
+      var g = document.createElement("div"); g.className = "album-grid";
+      pics.forEach(function (p) {
+        var f = fmt(p.date);
+        var el = document.createElement("div"); el.className = "album-item";
+        el.innerHTML = '<img src="' + p.src + '" alt=""><div class="album-cap">' + esc(p.cap) + '</div><div class="album-date">' + f.text + ' (' + f.shortDow + ')</div>';
+        el.addEventListener("click", function () { openWrite(p.date); });
+        g.appendChild(el);
+      });
+      wrap.appendChild(g);
+      return;
+    }
+
+    if (!items.length) {
+      wrap.innerHTML = '<div class="empty-box"><img src="assets/bunny-hero.webp" alt=""><div class="t">아직 기록이 없어요</div><div class="s">오늘의 작은 순간부터 시작해 보세요!</div></div>';
+      return;
+    }
+    var st = document.createElement("div"); st.className = "entry-stack";
+    items.forEach(function (it) {
+      var f = fmt(it.date);
+      var mk = (it.mood && MOOD_META[it.mood]) ? it.mood : "calm";
+      var mm = MOOD_META[mk];
+      var el = document.createElement("div"); el.className = "entry-item";
+      var h = '<div class="entry-top"><span class="entry-date">' + f.text + ' (' + f.shortDow + ')</span><span class="entry-mood-pill" style="background:' + mm.bg + ';color:' + mm.fg + ';"><img src="assets/mood-' + mk + '.webp" alt="">' + mm.label + '</span></div>';
+      if (it.oneLine) h += '<div class="entry-line">' + esc(it.oneLine) + '</div>';
+      if (it.body) h += '<p class="entry-body">' + esc(it.body) + '</p>';
+      if (it.photos && it.photos.length) {
+        h += '<div class="entry-thumbs">' + it.photos.slice(0, 3).map(function (s) { return '<img src="' + s + '" alt="">'; }).join("") + '</div>';
+      }
+      el.innerHTML = h;
+      el.addEventListener("click", function () { openWrite(it.date); });
+      st.appendChild(el);
+    });
+    wrap.appendChild(st);
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    ["cal", "write", "list"].forEach(function (k) {
+      document.getElementById("view" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === tab);
+    });
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
+    if (tab === "cal") renderCalendar();
+    if (tab === "list") renderList();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // Events
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+  });
+  document.getElementById("fabWriteBtn").addEventListener("click", function () { openWrite(state.date || todayStr()); });
+  document.getElementById("previewCard").addEventListener("click", function () { openWrite(state.date); });
+  document.getElementById("todayJumpBtn").addEventListener("click", function () {
+    var t = todayStr(), d = parseDate(t);
+    state.date = t; state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+    switchTab("cal");
+  });
+  document.getElementById("calPrevBtn").addEventListener("click", function () {
+    state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } renderCalendar();
+  });
+  document.getElementById("calNextBtn").addEventListener("click", function () {
+    state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderCalendar();
+  });
+  document.getElementById("prevDayBtn").addEventListener("click", function () { openWrite(shiftDate(state.date, -1)); });
+  document.getElementById("nextDayBtn").addEventListener("click", function () { openWrite(shiftDate(state.date, 1)); });
+  document.getElementById("datePicker").addEventListener("change", function (ev) { if (ev.target.value) openWrite(ev.target.value); });
+  document.querySelectorAll("#moodGrid .mood-btn").forEach(function (b) {
+    b.addEventListener("click", function () { state.mood = b.getAttribute("data-mood"); renderMoods(); });
+  });
+  var saveBusy = false;
+  document.getElementById("saveBtn").addEventListener("click", function () {
+    if (saveBusy) return;
+    var oneLine = document.getElementById("oneLineInput").value.trim();
+    var body = document.getElementById("bodyInput").value.trim();
+    var goodThing = document.getElementById("goodInput").value.trim();
+    if (!oneLine && !body && !goodThing && state.photos.length === 0) { toast("한 줄이라도 적어 주세요"); return; }
+    var entry = normalizeEntry({
+      date: state.date, mood: state.mood, oneLine: oneLine, body: body, goodThing: goodThing,
+      photos: state.photos, updatedAt: new Date().toISOString()
+    }, state.date);
+    saveBusy = true;
+    saveEntry(entry).then(function () {
+      saveBusy = false;
+      toast("소중하게 저장했어요!");
+      var d = parseDate(state.date);
+      state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+      switchTab("cal");
+    }).catch(function (e) {
+      saveBusy = false;
+      if (e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.name || "") + String(e.message || "")))) toast("용량이 꽉 찼어요 · 사진을 줄여 주세요");
+      else toast("저장에 실패했어요 · 다시 시도해 주세요");
+    });
+  });
+  document.getElementById("delBtn").addEventListener("click", function () { document.getElementById("confirmStrip").classList.add("show"); });
+  document.getElementById("cancelDelBtn").addEventListener("click", function () { document.getElementById("confirmStrip").classList.remove("show"); });
+  document.getElementById("confirmDelBtn").addEventListener("click", function () {
+    removeEntry(state.date).then(function () {
+      toast("기록을 지웠어요");
+      switchTab("cal");
+    });
+  });
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.listMode = b.getAttribute("data-mode");
+      document.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("active", x === b); });
+      renderList();
+    });
+  });
+  document.getElementById("searchInput").addEventListener("input", renderList);
+  document.getElementById("lightboxX").addEventListener("click", function () { document.getElementById("lightbox").classList.remove("show"); });
+  document.getElementById("lightbox").addEventListener("click", function (ev) { if (ev.target === this) this.classList.remove("show"); });
+
+  // Backup / Restore pills at the bottom of the 추억 view
+  document.getElementById("backupBtn").addEventListener("click", exportBackup);
+  document.getElementById("restoreBtn").addEventListener("click", function () { document.getElementById("restoreInput").click(); });
+  document.getElementById("restoreInput").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (f) importBackupFile(f);
+    ev.target.value = "";
+  });
+
+  // Boot: load IndexedDB (and silently migrate legacy localStorage) before the first paint.
+  window.__diaryReady = loadAll().then(function () {
+    renderCalendar();
+    if (state.tab === "list") renderList();
+    return { backend: backend };
+  }).catch(function () {
+    renderCalendar();
+    return { backend: backend };
+  });
+})();
+</script>
+</body>
+</html>
