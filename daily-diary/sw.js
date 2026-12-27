@@ -1,5 +1,5 @@
 /* 하루 다이어리 — lightweight app-shell service worker (installable standalone app) */
-var CACHE_NAME = "haru-diary-v1";
+var CACHE_NAME = "haru-diary-v2";
 var APP_SHELL = [
   "./",
   "./index.html",
