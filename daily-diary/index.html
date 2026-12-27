@@ -1016,6 +1016,39 @@ body {
 .pill-btn svg { width: 14px; height: 14px; }
 .pill-btn:active { transform: scale(0.95); }
 
+.backup-help {
+  margin-top: 10px;
+  background: var(--soft);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 15px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-sub);
+}
+
+.backup-help .bh-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.backup-help .bh-row {
+  margin-top: 2px;
+}
+
+.backup-help .bh-row b {
+  color: var(--accent-deep);
+  margin-right: 4px;
+}
+
+.backup-help .bh-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 .backup-note {
   text-align: center;
   font-family: "Gaegu", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -1155,7 +1188,12 @@ body {
       <button type="button" class="pill-btn" id="restoreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M7 14l5-5 5 5"/><path d="M5 3h14"/></svg>복원</button>
       <input type="file" id="restoreInput" accept="application/json,.json" hidden>
     </div>
-    <div class="backup-note">이 기기 브라우저에만 저장돼요 · 백업으로 옮길 수 있어요</div>
+    <div class="backup-help">
+      <div class="bh-title">내 기록은 내 폰에만 안전하게 저장돼요</div>
+      <div class="bh-row"><b>백업</b> 글·스티커·사진을 파일 1개로 내려받아 보관해요.</div>
+      <div class="bh-row"><b>복원</b> 폰 변경·브라우저 초기화·주소 이동 때 그 파일만 올리면 그대로 살아나요.</div>
+      <div class="bh-tip">아이폰은 홈 화면에 추가해 쓰시고, 가끔 백업해 두면 안심이에요.</div>
+    </div>
   </section>
 </div>
 
